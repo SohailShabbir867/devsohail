@@ -210,7 +210,7 @@ export const MARQUEE_ROW_2 = [
 ];
 
 export const HOME_STATS: StatItem[] = [
-  { value: '9',    label: 'Featured builds' },
+  { value: '6',    label: 'Featured builds' },
   { value: '2',    label: 'Engineering roles' },
   { value: '20+',  label: 'Core technologies' },
   { value: '100%', label: 'Remote ready' },
@@ -376,57 +376,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Meeting Summaries',
     ],
   },
-  {
-    id: 'ecommerce-platform',
-    number: '07',
-    year: '2025',
-    title: 'Modern E-Commerce Storefront',
-    category: 'Front-End',
-    description:
-      'Responsive e-commerce storefront with category filtering, product search, cart state management, and an optimized checkout flow.',
-    architecture:
-      'Semantic HTML5, modular CSS3 layout grids, and vanilla JavaScript state management handling product filtering, search queries, and live cart totals.',
-    outcome:
-      'Lightweight zero-dependency storefront demonstrating crisp responsiveness and intuitive shopping UX.',
-    image: '/assets/projects/ecommerce.webp',
-    live: 'https://SohailShabbir867.github.io/eCommerce-website/',
-    github: 'https://github.com/SohailShabbir867/eCommerce-website',
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
-  },
-  {
-    id: 'weather-app',
-    number: '08',
-    year: '2025',
-    title: 'Real-Time Weather Intelligence',
-    category: 'Front-End',
-    description:
-      'Weather application using the OpenWeatherMap API for location-based forecasts and live weather updates.',
-    architecture:
-      'Async/await fetch integration with the OpenWeatherMap REST API, structured error states for invalid cities, and responsive dashboard cards styled with CSS3.',
-    outcome:
-      'Delivers instant temperature, humidity, wind, and condition readouts across desktop and mobile viewports.',
-    image: '/assets/projects/weatherapp.webp',
-    live: 'https://SohailShabbir867.github.io/my-app/',
-    github: 'https://github.com/SohailShabbir867/my-app',
-    tags: ['JavaScript', 'OpenWeather API', 'CSS3', 'Async/Await'],
-  },
-  {
-    id: 'password-generator',
-    number: '09',
-    year: '2024',
-    title: 'Cryptographic Password Generator',
-    category: 'Front-End',
-    description:
-      'Customizable password generator with character-set options, strength evaluation, and one-click clipboard copying.',
-    architecture:
-      'Pure client-side JavaScript generator using configurable entropy controls, dynamic strength meter indicators, and Clipboard API integration.',
-    outcome:
-      'Fast offline-friendly security utility built for instant strong password creation with clear UX feedback.',
-    image: '/assets/projects/password-generator.webp',
-    live: 'https://SohailShabbir867.github.io/Password_Generator-/',
-    github: 'https://github.com/SohailShabbir867/Password_Generator-',
-    tags: ['JavaScript', 'HTML5', 'CSS3', 'Security'],
-  },
 ];
 
 export const PROJECT_FILTERS: Array<'All' | ProjectCategory> = [
@@ -434,7 +383,6 @@ export const PROJECT_FILTERS: Array<'All' | ProjectCategory> = [
   'Full-Stack',
   'AI',
   'Client Work',
-  'Front-End',
 ];
 
 export const CAPABILITIES_DATA: CapabilityItem[] = [

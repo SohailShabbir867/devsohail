@@ -204,8 +204,8 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
                 Browse client SaaS dashboards like C17 Speed-to-Lead, AI agents like
-                AI ResearchFlow, full-stack MERN apps, and interactive front-ends —
-                complete with architecture breakdowns and outcomes.
+                AI ResearchFlow, and full-stack MERN apps — complete with architecture
+                breakdowns and outcomes.
               </p>
 
               {/* Jump directly to Work page filtered by category */}
