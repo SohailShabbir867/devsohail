@@ -4,6 +4,7 @@ import type { PageRoute } from '../data/constants';
 const ROUTE_LABELS: Record<PageRoute, string> = {
   home: 'LOADING HOME STUDIO',
   work: 'LOADING WORK ARCHIVE',
+  blog: 'LOADING ENGINEERING BLOG',
   about: 'LOADING ABOUT & JOURNEY',
   contact: 'LOADING CONTACT DESK',
 };

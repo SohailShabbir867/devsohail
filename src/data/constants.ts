@@ -1,7 +1,7 @@
 // ── Shared Social Links, Portfolio Data & Site Config ──
 // Single source of truth — update links & copy here only.
 
-export type PageRoute = 'home' | 'work' | 'about' | 'contact';
+export type PageRoute = 'home' | 'work' | 'blog' | 'about' | 'contact';
 
 export interface NavItem {
   label: string;
@@ -126,14 +126,19 @@ export const SITE_DATA = {
 
 export const PAGE_META: Record<PageRoute, { title: string; description: string }> = {
   home: {
-    title: 'Sohail Shabbir — Full Stack Developer | AI Agents & Automation',
+    title: 'Sohail Shabbir — Full Stack Developer, AI Agents & Automation',
     description:
-      'Sohail Shabbir (Dev Sohail) is a remote Full Stack Developer from Pakistan building SaaS platforms, AI agents, automations, and web apps with React, Next.js, TypeScript, Node.js, and MongoDB.',
+      'Sohail Shabbir is a remote Full Stack Developer from Pakistan building SaaS platforms, AI agents, TypeScript MCP servers, and automations with MERN.',
   },
   work: {
     title: 'Selected Work & Projects | Sohail Shabbir — devsohail.tech',
     description:
-      'Explore full-stack MERN apps, AI agents, TypeScript MCP servers, client websites, and responsive front-end builds engineered by Sohail Shabbir.',
+      'Explore full-stack MERN apps, AI agents, TypeScript MCP servers, and client SaaS builds engineered by Sohail Shabbir.',
+  },
+  blog: {
+    title: 'Engineering Blog & AI Insights | Sohail Shabbir — devsohail.tech',
+    description:
+      'Technical deep dives on TypeScript MCP servers, production bug fixes, full-stack architecture, and data-backed analysis of AI coding agents in 2026.',
   },
   about: {
     title: 'About Sohail Shabbir — Full Stack Software Engineer | devsohail.tech',
@@ -148,10 +153,11 @@ export const PAGE_META: Record<PageRoute, { title: string; description: string }
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home',    route: 'home',    href: '#home' },
-  { label: 'Work',    route: 'work',    href: '#work' },
-  { label: 'About',   route: 'about',   href: '#about' },
-  { label: 'Contact', route: 'contact', href: '#contact' },
+  { label: 'Home',    route: 'home',    href: '/' },
+  { label: 'Work',    route: 'work',    href: '/#work' },
+  { label: 'Blog',    route: 'blog',    href: '/blog/' },
+  { label: 'About',   route: 'about',   href: '/#about' },
+  { label: 'Contact', route: 'contact', href: '/#contact' },
 ];
 
 export const ROLES = [
