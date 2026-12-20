@@ -1,27 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" prefix="og: https://ogp.me/ns#">
+<html lang="en" data-theme="light" prefix="og: https://ogp.me/ns#">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#060608" />
+    <meta name="theme-color" content="#faf7f8" />
     <script>
-      // Set the theme before first paint to avoid a flash. Dark is the
-      // default identity; a saved choice wins, otherwise the OS preference.
+      // Set the theme before first paint to avoid a flash. Light is the
+      // default; a saved choice in localStorage overrides it.
       (function () {
         try {
           var saved = window.localStorage.getItem('devsohail-theme');
-          var theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark';
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
           document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', theme === 'light' ? '#faf7f8' : '#060608');
         } catch (e) {
-          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.dataset.theme = 'light';
+          document.documentElement.style.colorScheme = 'light';
         }
       })();
     </script>
@@ -95,13 +91,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rajdhani:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rajdhani:wght@600;700&display=swap"
       rel="stylesheet"
     />
     <link
       rel="preload"
       as="image"
-      href="/assets/hero-portrait.webp"
+      href="/assets/avatar/sohail-intro-poster.webp"
       type="image/webp"
       fetchpriority="high"
     />
