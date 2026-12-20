@@ -26,6 +26,7 @@ interface SkillItem {
   image?: string;
   icon?: typeof FiCpu;
   color?: string;
+  themeAware?: boolean;
 }
 
 const SKILLS: SkillItem[] = [
@@ -45,7 +46,7 @@ const SKILLS: SkillItem[] = [
     name: 'Next.js',
     description: 'Build fast, SEO-friendly React applications and SaaS products.',
     icon: SiNextdotjs,
-    color: '#FFFFFF',
+    themeAware: true,
   },
   {
     name: 'Node.js',
@@ -57,7 +58,7 @@ const SKILLS: SkillItem[] = [
     name: 'Express.js',
     description: 'Build secure REST APIs and scalable backend services.',
     icon: SiExpress,
-    color: '#FFFFFF',
+    themeAware: true,
   },
   {
     name: 'Tailwind CSS',
@@ -241,8 +242,8 @@ const Skills = () => {
                       Icon && (
                         <Icon
                           aria-hidden="true"
-                          className="mb-3 h-10 w-10 sm:h-12 sm:w-12"
-                          style={{ color: skill.color ?? '#FF014F' }}
+                          className={`mb-3 h-10 w-10 sm:h-12 sm:w-12${skill.themeAware ? ' text-ink' : ''}`}
+                          style={skill.themeAware ? undefined : { color: skill.color ?? '#FF014F' }}
                         />
                       )
                     )}

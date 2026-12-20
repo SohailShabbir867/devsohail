@@ -117,7 +117,7 @@ const About = () => {
               {/* Soft crimson ambient glow behind the portrait frame */}
               <div
                 aria-hidden="true"
-                className="absolute inset-2 rounded-3xl blur-[65px] bg-[#FF014F]/22 group-hover:bg-[#FF014F]/40 transition-all duration-500 pointer-events-none"
+                className="absolute inset-2 rounded-3xl blur-[65px] bg-[#FF014F]/20 group-hover:bg-[#FF014F]/40 transition-all duration-500 pointer-events-none"
               />
 
               {/* Subtle offset geometric accent frame */}
