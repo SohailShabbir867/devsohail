@@ -1,7 +1,7 @@
 {
-  "name": "Sohail Shabbir — Full Stack Developer & Software Engineer",
+  "name": "Sohail Shabbir — Full Stack Developer | AI Agents & Automation",
   "short_name": "Dev Sohail",
-  "description": "Sohail Shabbir (Dev Sohail) — Full Stack Developer and Software Engineer from Pakistan specializing in React, Next.js, TypeScript, Node.js, and MongoDB.",
+  "description": "Sohail Shabbir (Dev Sohail) — remote Full Stack Developer from Pakistan building SaaS, AI agents, automations, and web apps with React, Next.js, TypeScript, Node.js, and MongoDB.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0A0A0E",
@@ -24,7 +24,7 @@
       "src": "/assets/og-cover.jpg",
       "sizes": "1200x630",
       "type": "image/jpeg",
-      "label": "Sohail Shabbir — Full Stack Developer & Software Engineer Portfolio"
+      "label": "Sohail Shabbir — Full Stack Developer | AI Agents & Automation Portfolio"
     }
   ]
 }

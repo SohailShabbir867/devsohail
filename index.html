@@ -3,12 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060608" />
+    <script>
+      // Set the theme before first paint to avoid a flash. Dark is the
+      // default identity; a saved choice wins, otherwise the OS preference.
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('devsohail-theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#faf7f8' : '#060608');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
 
     <!-- Primary SEO Meta Tags (aligned with Google Search Central guidelines) -->
-    <title>Sohail Shabbir — Full Stack Developer &amp; Software Engineer</title>
+    <title>Sohail Shabbir — Full Stack Developer | AI Agents &amp; Automation</title>
     <meta
       name="description"
-      content="Sohail Shabbir (Dev Sohail) is a Full Stack Developer and Software Engineer from Pakistan specializing in React, Next.js, TypeScript, Node.js, MongoDB, and AI integrations."
+      content="Sohail Shabbir (Dev Sohail) is a remote Full Stack Developer from Pakistan building SaaS platforms, AI agents, automations, and web apps with React, Next.js, TypeScript, Node.js, and MongoDB."
     />
     <meta name="author" content="Sohail Shabbir" />
     <meta
@@ -28,11 +50,11 @@
     <meta property="og:site_name" content="Sohail Shabbir — Dev Sohail" />
     <meta
       property="og:title"
-      content="Sohail Shabbir — Full Stack Developer &amp; Software Engineer"
+      content="Sohail Shabbir — Full Stack Developer | AI Agents &amp; Automation"
     />
     <meta
       property="og:description"
-      content="Sohail Shabbir (Dev Sohail) is a Full Stack Developer and Software Engineer from Pakistan specializing in React, Next.js, TypeScript, Node.js, MongoDB, and AI integrations."
+      content="Sohail Shabbir (Dev Sohail) is a remote Full Stack Developer from Pakistan building SaaS platforms, AI agents, automations, and web apps with React, Next.js, TypeScript, Node.js, and MongoDB."
     />
     <meta property="og:image" content="https://devsohail.tech/assets/og-cover.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -40,7 +62,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Sohail Shabbir — Full Stack Developer and Software Engineer Portfolio"
+      content="Sohail Shabbir — Full Stack Developer, AI Agents and Automation Portfolio"
     />
     <meta property="og:locale" content="en_US" />
 
@@ -48,16 +70,16 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Sohail Shabbir — Full Stack Developer &amp; Software Engineer"
+      content="Sohail Shabbir — Full Stack Developer | AI Agents &amp; Automation"
     />
     <meta
       name="twitter:description"
-      content="Sohail Shabbir (Dev Sohail) is a Full Stack Developer and Software Engineer from Pakistan specializing in React, Next.js, TypeScript, Node.js, MongoDB, and AI integrations."
+      content="Sohail Shabbir (Dev Sohail) is a remote Full Stack Developer from Pakistan building SaaS platforms, AI agents, automations, and web apps with React, Next.js, TypeScript, Node.js, and MongoDB."
     />
     <meta name="twitter:image" content="https://devsohail.tech/assets/og-cover.jpg" />
     <meta
       name="twitter:image:alt"
-      content="Sohail Shabbir — Full Stack Developer and Software Engineer Portfolio"
+      content="Sohail Shabbir — Full Stack Developer, AI Agents and Automation Portfolio"
     />
 
     <!-- PWA / Icons -->
@@ -93,10 +115,10 @@
             "@type": "ProfilePage",
             "@id": "https://devsohail.tech/#profilepage",
             "url": "https://devsohail.tech/",
-            "name": "Sohail Shabbir — Full Stack Developer & Software Engineer",
-            "description": "Portfolio of Sohail Shabbir (Dev Sohail), Full Stack Developer and Software Engineer from Pakistan specializing in React, Next.js, TypeScript, Node.js, MongoDB, and AI integrations.",
+            "name": "Sohail Shabbir — Full Stack Developer | AI Agents & Automation",
+            "description": "Portfolio of Sohail Shabbir (Dev Sohail), a remote Full Stack Developer from Pakistan building SaaS platforms, AI agents, automations, and web applications with React, Next.js, TypeScript, Node.js, and MongoDB.",
             "dateCreated": "2024-01-01T00:00:00+05:00",
-            "dateModified": "2026-11-25T14:00:00+05:00",
+            "dateModified": "2026-12-20T00:00:00+05:00",
             "inLanguage": "en-US",
             "isPartOf": {
               "@id": "https://devsohail.tech/#website"
@@ -128,17 +150,17 @@
               "https://www.facebook.com/share/1aeJrN99UA/",
               "https://www.tiktok.com/@sohail.shabeer4"
             ],
-            "jobTitle": "Full Stack Developer & Software Engineer",
+            "jobTitle": "Full Stack Developer | AI Agents & Automation",
             "hasOccupation": {
               "@type": "Occupation",
-              "name": "Full Stack Developer & Software Engineer",
+              "name": "Full Stack Developer",
               "occupationLocation": {
                 "@type": "Country",
                 "name": "Pakistan"
               },
-              "skills": "React.js, Next.js, TypeScript, JavaScript, Node.js, Express.js, MongoDB, PostgreSQL, Supabase, Tailwind CSS, REST APIs, Model Context Protocol (MCP), AI Integration"
+              "skills": "React.js, Next.js, TypeScript, JavaScript, Node.js, Express.js, MongoDB, PostgreSQL, Supabase, Tailwind CSS, REST APIs, Model Context Protocol (MCP), AI Agents, AI Automation, Workflow Automation"
             },
-            "description": "Sohail Shabbir (Dev Sohail) is a Full Stack Developer and Software Engineer from Pakistan specializing in the MERN stack, Next.js, TypeScript, Node.js, and AI-powered web applications.",
+            "description": "Sohail Shabbir (Dev Sohail) is a remote Full Stack Developer from Pakistan specializing in the MERN stack, Next.js, TypeScript, Node.js, SaaS platforms, AI agents, and automations.",
             "email": "sohailshabbir2005@gmail.com",
             "telephone": "+923291729925",
             "address": {
@@ -152,10 +174,6 @@
               "name": "The Islamia University of Bahawalpur",
               "alternateName": "IUB",
               "url": "https://www.iub.edu.pk/"
-            },
-            "worksFor": {
-              "@type": "Organization",
-              "name": "Blizon Technologies"
             },
             "knowsAbout": [
               "Full Stack Web Development",
@@ -171,7 +189,9 @@
               "Supabase",
               "REST APIs",
               "Model Context Protocol (MCP)",
-              "AI Integration",
+              "AI Agents",
+              "AI Automation",
+              "Workflow Automation",
               "Tailwind CSS"
             ],
             "nationality": {
@@ -183,8 +203,8 @@
             "@type": "WebSite",
             "@id": "https://devsohail.tech/#website",
             "url": "https://devsohail.tech/",
-            "name": "Sohail Shabbir — Full Stack Developer & Software Engineer",
-            "description": "Official portfolio of Sohail Shabbir (Dev Sohail), Full Stack Developer and Software Engineer from Pakistan.",
+            "name": "Sohail Shabbir — Full Stack Developer | AI Agents & Automation",
+            "description": "Official portfolio of Sohail Shabbir (Dev Sohail), remote Full Stack Developer building SaaS, AI agents, and automations.",
             "publisher": {
               "@id": "https://devsohail.tech/#person"
             },
@@ -227,7 +247,7 @@
                 "item": {
                   "@type": "WebApplication",
                   "name": "AI ResearchFlow",
-                  "url": "https://sohailshabbir867.github.io/ai-researchflow/",
+                  "url": "https://devsohail.tech/#portfolio",
                   "applicationCategory": "UtilitiesApplication",
                   "operatingSystem": "Web",
                   "author": { "@id": "https://devsohail.tech/#person" },

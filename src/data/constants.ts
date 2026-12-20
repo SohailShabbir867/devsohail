@@ -33,6 +33,7 @@ export interface ExperienceItem {
   role: string;
   company: string;
   focusTag: string;
+  period?: string;
   projectHighlight: string;
   summary: string;
   responsibilities: string[];
@@ -56,7 +57,7 @@ export const SITE_DATA = {
   firstName:   'Sohail',
   lastName:    'Shabbir',
   name:        'Sohail Shabbir',
-  jobTitle:    'Full Stack Developer & Software Engineer',
+  jobTitle:    'Full Stack Developer | AI Agents & Automation',
   email:     'sohailshabbir2005@gmail.com',
   phone:     '+92 329 1729925',
   location:  'Rahim Yar Khan, Pakistan',
@@ -65,36 +66,30 @@ export const SITE_DATA = {
   blogSite:  'https://dailyblogs.website/',
 };
 
-export const STATS = [
-  { value: '2+',  label: 'Years Experience' },
-  { value: '10+', label: 'MERN Projects'    },
-  { value: '30+', label: 'Happy Clients'    },
-];
-
 export const ROLES = [
   'Full Stack MERN Developer',
+  'AI Agents & Automation Builder',
   'TypeScript & Next.js Engineer',
   'MCP Server & AI Engineer',
   'React.js & Node.js Developer',
-  'MongoDB & Express Architect',
-  'UI/UX & Frontend Engineer',
+  'SaaS & Business Automation Developer',
 ];
 
 export const ABOUT_INTRO =
-  'Full Stack Developer & Software Engineer building scalable MERN web apps, AI integrations, and TypeScript MCP servers.';
+  'Full Stack Developer building scalable MERN web apps, SaaS platforms, AI agents, automations, and TypeScript MCP servers for remote clients.';
 
 export const ABOUT_HIGHLIGHTS: AboutHighlight[] = [
   {
     id: 'who-am-i',
     title: 'Who Am I?',
     description:
-      'I am Sohail Shabbir (Dev Sohail), a Full Stack Developer and Software Engineer based in Rahim Yar Khan, Pakistan, studying BS Software Engineering at The Islamia University of Bahawalpur (IUB) and engineering production web products at Blizon Technologies with MongoDB, Express.js, React.js, Next.js, TypeScript, and Node.js.',
+      'I am Sohail Shabbir (Dev Sohail), a Full Stack Developer based in Rahim Yar Khan, Pakistan, studying BS Software Engineering at The Islamia University of Bahawalpur (IUB). I build production web products with MongoDB, Express.js, React.js, Next.js, TypeScript, and Node.js, and I am available for remote client projects.',
   },
   {
     id: 'ai-mcp',
-    title: 'AI & TypeScript MCP Architecture',
+    title: 'AI Agents, Automations & MCP Architecture',
     description:
-      'I integrate practical AI workflows into modern web platforms and engineer high-performance TypeScript Model Context Protocol (MCP) servers alongside clean REST APIs and real-time backends.',
+      'I build AI agents and workflow automations, integrate practical AI workflows into modern web platforms, and engineer TypeScript Model Context Protocol (MCP) servers alongside clean REST APIs and real-time backends.',
   },
   {
     id: 'personal-details',
@@ -161,10 +156,11 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     role: 'Software Engineer',
     company: 'Blizon Technologies',
     focusTag: 'Full-Stack & AI',
+    period: 'Until Nov 2026',
     projectHighlight: 'C17 Speed-to-Lead',
     featured: true,
     summary:
-      'Contributing to full-stack web applications, business automation systems, and AI-powered solutions with scalable backend integrations and efficient workflows.',
+      'Contributed to full-stack web applications, business automation systems, and AI-powered solutions with scalable backend integrations and efficient workflows.',
     responsibilities: [
       'Developed full-stack web application features using React.js, Next.js, TypeScript, and Node.js.',
       'Built and integrated REST APIs using Express.js and connected applications with MongoDB and Supabase.',
@@ -194,7 +190,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     focusTag: 'Frontend & UI',
     projectHighlight: 'E-Mechanics Platform',
     summary:
-      'Building responsive, user-friendly React web applications with reusable UI components, REST API integrations, and performance-focused interfaces.',
+      'Built responsive, user-friendly React web applications with reusable UI components, REST API integrations, and performance-focused interfaces.',
     responsibilities: [
       'Developed responsive and interactive user interfaces using React.js, JavaScript, and Tailwind CSS.',
       'Built reusable frontend components and maintained clean, structured code.',
@@ -217,10 +213,9 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home',       targetId: 'home' },
-  { label: 'About Me',   targetId: 'about' },
+  { label: 'Work',       targetId: 'portfolio' },
+  { label: 'Services',   targetId: 'services' },
+  { label: 'About',      targetId: 'about' },
   { label: 'Skills',     targetId: 'skills' },
-  { label: 'Experience', targetId: 'experience' },
-  { label: 'Hobbies',    targetId: 'hobbies' },
-  { label: 'Portfolio',  targetId: 'portfolio' },
   { label: 'Contact',    targetId: 'contact' },
 ];

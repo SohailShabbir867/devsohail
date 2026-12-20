@@ -144,19 +144,19 @@ const HobbyCard = ({
               <FiHeart aria-hidden="true" size={13} />
               Personal Interest
             </span>
-            <h3 className="mt-2 text-lg font-bold leading-snug text-white transition-colors group-hover:text-[#FF3B7B] sm:text-xl">
+            <h3 className="mt-2 text-lg font-bold leading-snug text-ink transition-colors group-hover:text-accent-text sm:text-xl">
               {hobby.title}
             </h3>
-            <p className="mt-1 text-sm font-semibold text-[#FF3B7B]">
+            <p className="mt-1 text-sm font-semibold text-accent-text">
               {hobby.highlight}
             </p>
 
-            <div className="my-3 h-px bg-white/[0.08]" aria-hidden="true" />
+            <div className="my-3 h-px bg-ink/[0.08]" aria-hidden="true" />
 
-            <div className="flex items-center gap-2 text-[11px] font-semibold text-[#D4D4D8]">
+            <div className="flex items-center gap-2 text-[11px] font-semibold text-soft">
               <HobbyIcon
                 aria-hidden="true"
-                className="shrink-0 text-[#FF014F]"
+                className="shrink-0 text-accent-text"
               />
               <span>Areas of Interest</span>
             </div>
@@ -257,17 +257,17 @@ const Hobbies = () => {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-12 max-w-2xl text-center lg:mb-14"
         >
-          <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-[#FF014F]/45 bg-[#FF014F]/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF3B7B] sm:text-xs">
+          <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-[#FF014F]/45 bg-[#FF014F]/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-accent-text sm:text-xs">
             <FiHeart aria-hidden="true" size={15} />
             Hobbies & Interests
           </p>
           <h2
             id="hobbies-title"
-            className="text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl"
+            className="text-3xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-5xl"
           >
-            Beyond Work, <span className="text-[#FF014F]">Curiosity</span>
+            Beyond Work, <span className="text-accent-text">Curiosity</span>
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
             The interests I explore to keep learning, experimenting, and
             understanding technology.
           </p>
@@ -306,7 +306,7 @@ const Hobbies = () => {
                     />
                   </div>
 
-                  <span className="relative z-10 col-start-1 row-start-1 flex h-12 w-12 items-center justify-center rounded-full border border-[#FF014F]/50 bg-[#0A0A0E] text-[#FF3B7B] shadow-[0_0_0_6px_#060608,0_0_24px_rgba(255,1,79,0.2)] lg:col-start-2">
+                  <span className="relative z-10 col-start-1 row-start-1 flex h-12 w-12 items-center justify-center rounded-full border border-[#FF014F]/50 bg-dark text-accent-text shadow-[0_0_0_6px_rgb(var(--surface-rgb)),0_0_24px_rgba(255,1,79,0.2)] lg:col-start-2">
                     <HobbyIcon size={18} aria-hidden="true" />
                   </span>
                 </div>

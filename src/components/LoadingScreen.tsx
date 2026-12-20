@@ -21,7 +21,7 @@ const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: shouldReduceMotion ? 1 : 1.03 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#060608] overflow-hidden"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-dark overflow-hidden"
     >
       {/* Ambient crimson studio glow */}
       <div
@@ -40,7 +40,7 @@ const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
           {/* Outer crimson glowing spinner ring */}
           <span
             aria-hidden="true"
-            className="absolute inset-0 rounded-full border-[2.5px] border-white/[0.06] border-t-[#FF014F] border-r-[#FF3B7B]/70 shadow-[0_0_28px_rgba(255,1,79,0.45)] animate-spin"
+            className="absolute inset-0 rounded-full border-[2.5px] border-ink/[0.06] border-t-[#FF014F] border-r-[#FF3B7B]/70 shadow-[0_0_28px_rgba(255,1,79,0.45)] animate-spin"
           />
 
           {/* Inner counter-rotating accent arc */}
@@ -90,17 +90,17 @@ const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
           transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col items-center sm:items-start text-center sm:text-left"
         >
-          <p className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-white leading-none">
-            Dev <span className="text-[#FF014F]">Sohail</span>
+          <p className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink leading-none">
+            Dev <span className="text-accent-text">Sohail</span>
           </p>
-          <p className="mt-1.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] text-[#CFD0D4]/80">
+          <p className="mt-1.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] text-soft/80">
             Full Stack MERN Developer
           </p>
 
           {/* Sleek crimson loading bar */}
           <div
             aria-hidden="true"
-            className="mt-3.5 w-44 sm:w-48 h-[3px] rounded-full bg-white/10 overflow-hidden"
+            className="mt-3.5 w-44 sm:w-48 h-[3px] rounded-full bg-ink/10 overflow-hidden"
           >
             <motion.div
               initial={{ x: '-100%' }}
