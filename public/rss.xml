@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Sohail Shabbir — Engineering Blog</title>
+    <link>https://devsohail.tech/blog/</link>
+    <atom:link href="https://devsohail.tech/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Technical deep dives on TypeScript MCP servers, production bug fixes, full-stack architecture, and data-backed analysis of AI coding agents in 2026.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 20 Dec 2026 21:00:15 GMT</lastBuildDate>
+    <item>
+      <title>MCP, AI Agents &amp; Website Development: Real Technical Issues</title>
+      <link>https://devsohail.tech/blog/mcp-ai-agents-modern-website-development/</link>
+      <guid isPermaLink="true">https://devsohail.tech/blog/mcp-ai-agents-modern-website-development/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <category>MCP, AI Agents &amp; Web Dev</category>
+      <description>Practical guide to MCP, AI agents, and website development: fixing stdio JSON-RPC errors, Zod TS2589 crashes, context bloat, auth, and latency issues.</description>
+    </item>
+    <item>
+      <title>AI Impact on Software Developers in 2026: Jobs &amp; Survival</title>
+      <link>https://devsohail.tech/blog/ai-impact-on-software-developers-2026/</link>
+      <guid isPermaLink="true">https://devsohail.tech/blog/ai-impact-on-software-developers-2026/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <category>AI &amp; Developers</category>
+      <description>Explore the AI impact on software developers in 2026: real survey stats, the PR review bottleneck, junior hiring shifts, and skills that still win.</description>
+    </item>
+  </channel>
+</rss>
