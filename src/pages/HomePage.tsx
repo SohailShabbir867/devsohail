@@ -71,7 +71,7 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-12 hidden text-center lg:mb-14 lg:block"
+            className="sr-only mb-12 text-center lg:not-sr-only lg:mb-14"
           >
             <h1 className="font-serif text-7xl font-bold leading-[1.0] tracking-tight text-ink xl:text-[88px]">
               <span>{SITE_DATA.firstName}</span>{' '}
@@ -97,13 +97,16 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
                 Available for new projects
               </span>
 
-              {/* Mobile H1 */}
-              <h1 className="mt-4 font-serif text-5xl font-bold leading-[1.02] tracking-tight text-ink sm:text-6xl lg:hidden">
+              {/* Mobile visual display title (desktop H1 stays accessible via sr-only) */}
+              <p
+                aria-hidden="true"
+                className="mt-4 font-serif text-5xl font-bold leading-[1.02] tracking-tight text-ink sm:text-6xl lg:hidden"
+              >
                 {SITE_DATA.firstName}{' '}
                 <span className="italic font-semibold text-accent-text">
                   {SITE_DATA.lastName}
                 </span>
-              </h1>
+              </p>
 
               <p className="mt-5 font-serif text-xl font-medium italic leading-snug text-soft sm:text-2xl">
                 Full-Stack Developer · AI Agents · Automation Engineer
