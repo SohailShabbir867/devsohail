@@ -8,15 +8,19 @@ export default {
     extend: {
       colors: {
         dark: {
-          DEFAULT: '#060608',
-          100: '#101014',
-          200: '#17171d',
-          300: '#22222a',
+          DEFAULT: 'rgb(var(--surface-rgb) / <alpha-value>)',
+          100: 'rgb(var(--surface-100-rgb) / <alpha-value>)',
+          200: 'rgb(var(--surface-200-rgb) / <alpha-value>)',
+          300: 'rgb(var(--surface-300-rgb) / <alpha-value>)',
         },
+        ink: 'rgb(var(--ink-rgb) / <alpha-value>)',
+        soft: 'rgb(var(--soft-rgb) / <alpha-value>)',
+        muted: 'rgb(var(--muted-rgb) / <alpha-value>)',
         accent: {
           DEFAULT: 'rgb(var(--color-accent-rgb) / <alpha-value>)',
           dark:    'rgb(var(--color-accent-dark-rgb) / <alpha-value>)',
           light:   'rgb(var(--color-accent-light-rgb) / <alpha-value>)',
+          text:    'rgb(var(--accent-text-rgb) / <alpha-value>)',
         },
       },
       fontFamily: {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useMotionValue,
@@ -6,7 +6,7 @@ import {
   useTransform,
   useReducedMotion,
 } from 'framer-motion';
-import { FiDownload, FiArrowDown, FiTerminal } from 'react-icons/fi';
+import { FiDownload, FiArrowDown, FiArrowRight, FiPlay, FiSquare } from 'react-icons/fi';
 import {
   FaLinkedinIn,
   FaGithub,
@@ -33,11 +33,55 @@ const particles = [
   { size: 3, x: '60%', y: '14%', delay: 1.6 },
 ];
 
+const INTRO_SCRIPT =
+  "Hi, I'm Sohail Shabbir, a full-stack and MERN developer. I build SaaS platforms, AI web apps, AI agents, and business automations with React, Next.js, TypeScript, Node.js, and MongoDB. I'm available for remote client projects — scroll down to see my work, or tap Start a Project and let's build something great together.";
+
 const Hero = () => {
   const [textIndex, setTextIndex]         = useState(0);
   const [displayedText, setDisplayedText] = useState(ROLES[0]);
   const [charIndex, setCharIndex]         = useState(ROLES[0].length);
   const shouldReduceMotion                = useReducedMotion();
+  const [introState, setIntroState]       = useState<'idle' | 'speaking' | 'unavailable'>('idle');
+  const introStateRef                     = useRef(introState);
+  introStateRef.current                   = introState;
+
+  /* Stop any introduction speech when the hero unmounts */
+  useEffect(() => {
+    return () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    };
+  }, []);
+
+  const toggleIntroduction = () => {
+    if (introStateRef.current === 'speaking') {
+      window.speechSynthesis.cancel();
+      setIntroState('idle');
+      return;
+    }
+    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance === 'undefined') {
+      setIntroState('unavailable');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new window.SpeechSynthesisUtterance(INTRO_SCRIPT);
+    utterance.lang = 'en-US';
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    const englishVoice = window.speechSynthesis
+      .getVoices()
+      .find((voice) => voice.lang.toLowerCase().startsWith('en'));
+    if (englishVoice) utterance.voice = englishVoice;
+    utterance.onend = () => setIntroState('idle');
+    utterance.onerror = (event) => {
+      if (event.error !== 'canceled' && event.error !== 'interrupted') {
+        setIntroState('unavailable');
+      } else {
+        setIntroState('idle');
+      }
+    };
+    setIntroState('speaking');
+    window.speechSynthesis.speak(utterance);
+  };
 
   /* Zero-rerender 3D hover tilt for the portrait stage */
   const mouseX  = useMotionValue(0);
@@ -95,7 +139,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      aria-label="Sohail Shabbir — Full Stack Developer and Software Engineer"
+      aria-label="Sohail Shabbir — Full Stack Developer, AI agents and automation"
       className="relative w-full min-h-screen flex items-center bg-dark overflow-hidden"
     >
       {/* ── Architectural Dark Facets & Crimson Studio Lighting ── */}
@@ -145,7 +189,7 @@ const Hero = () => {
         {/* Top-right 6x4 dot matrix grid */}
         <div className="hidden md:grid grid-cols-6 gap-3 absolute top-28 right-8 lg:right-12 opacity-20">
           {Array.from({ length: 24 }).map((_, idx) => (
-            <span key={idx} className="w-1 h-1 rounded-full bg-white/75" />
+            <span key={idx} className="w-1 h-1 rounded-full bg-ink/75" />
           ))}
         </div>
 
@@ -153,7 +197,7 @@ const Hero = () => {
         <motion.div
           animate={shouldReduceMotion ? undefined : { y: [0, -8, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          className="hidden lg:block absolute top-[18%] left-[48%] text-white/[0.05] select-none"
+          className="hidden lg:block absolute top-[18%] left-[48%] text-ink/[0.05] select-none"
         >
           <svg width="68" height="44" viewBox="0 0 68 44" fill="none">
             <path
@@ -167,7 +211,7 @@ const Hero = () => {
         </motion.div>
 
         {/* Faint tilted laptop with </> watermark */}
-        <div className="hidden md:block absolute bottom-8 left-[38%] -translate-x-1/2 -rotate-[12deg] text-white/[0.04] select-none">
+        <div className="hidden md:block absolute bottom-8 left-[38%] -translate-x-1/2 -rotate-[12deg] text-ink/[0.04] select-none">
           <svg width="200" height="144" viewBox="0 0 210 150" fill="none">
             <rect x="30" y="14" width="150" height="96" rx="10" stroke="currentColor" strokeWidth="4" />
             <path
@@ -199,20 +243,30 @@ const Hero = () => {
       </div>
 
       {/* ── Main Content Container ── */}
-      <div className="relative z-10 w-full px-5 sm:px-6 mx-auto max-w-7xl lg:px-8 pt-24 pb-12 lg:py-24">
-        <div className="grid items-center grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
+      <div className="relative z-10 w-full px-5 sm:px-6 mx-auto max-w-7xl lg:px-8 pt-24 pb-10 lg:py-24">
+        <div className="grid items-center grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8">
 
           {/* ── Left Column (Desktop First / Mobile Second, matching Reeni responsive layout) ── */}
-          <div className="order-2 lg:order-1 lg:col-span-6 flex flex-col justify-center text-left">
+          <div className="order-1 lg:col-span-6 flex flex-col justify-center text-left">
+
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-semibold availability-text"
+            >
+              <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+              Available for remote client projects
+            </motion.p>
 
             {/* Greeting & Identity Eyebrow */}
             <motion.p
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.45, delay: 0.08 }}
-              className="mb-3 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.26em] text-[#CFD0D4]"
+              className="mb-3 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.26em] text-soft"
             >
-              Sohail Shabbir <span className="text-[#FF014F]">·</span> Dev Sohail
+              Sohail Shabbir <span className="text-accent-text">·</span> Dev Sohail
             </motion.p>
 
             {/* Primary SEO Headline */}
@@ -220,11 +274,11 @@ const Hero = () => {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl xl:text-[58px] font-extrabold tracking-tight text-white leading-[1.08]"
+              className="text-4xl sm:text-5xl xl:text-[58px] font-extrabold tracking-tight text-ink leading-[1.08]"
             >
-              <span className="text-[#FF014F]">Full Stack</span> Developer &amp;
+              I build <span className="text-accent-text">SaaS, AI agents</span>
               <br />
-              Software Engineer<span className="text-[#FF014F]">.</span>
+              &amp; automations<span className="text-accent-text">.</span>
             </motion.h1>
 
             {/* Typewriter Role Subtitle */}
@@ -235,9 +289,14 @@ const Hero = () => {
               className="mt-4 mb-3 flex items-center gap-3 min-h-[2.25rem]"
             >
               <span className="inline-block w-7 h-[2px] rounded-full bg-[#FF014F] shrink-0" />
-              <p className="text-base sm:text-lg md:text-xl font-semibold tracking-wide gradient-text">
-                {displayedText}
-                <span className="text-[#FF014F] animate-pulse ml-0.5">|</span>
+              <p
+                className="text-base sm:text-lg md:text-xl font-semibold tracking-wide gradient-text"
+                aria-label={ROLES.join(', ')}
+              >
+                <span aria-hidden="true">
+                  {displayedText}
+                  <span className="text-accent-text animate-pulse ml-0.5">|</span>
+                </span>
               </p>
             </motion.div>
 
@@ -246,9 +305,9 @@ const Hero = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.28 }}
-              className="mb-7 max-w-xl text-sm sm:text-[15px] leading-relaxed text-[#A1A1AA]"
+              className="mb-7 max-w-xl text-sm sm:text-[15px] leading-relaxed text-muted"
             >
-              Software Engineer at Blizon Technologies and BS Software Engineering student at IUB Pakistan — building scalable React, Next.js, TypeScript, Node.js, MongoDB, and AI web applications.
+              I help startups and businesses build SaaS platforms, AI agents, and automations with React, Next.js, TypeScript, Node.js, and MongoDB. BS Software Engineering student at IUB Pakistan.
             </motion.p>
 
             {/* Two Side-by-Side Pill CTA Buttons with icon-reverse hover */}
@@ -258,32 +317,42 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 0.35 }}
               className="flex flex-wrap items-center gap-3.5 sm:gap-4"
             >
-              {/* Left Outlined Pill: Hi! I Am Sohail Shabbir */}
+              {/* Primary client CTA */}
               <motion.button
                 type="button"
-                onClick={() => scrollToSection('about')}
-                whileHover={{ y: -2, borderColor: 'rgba(255, 1, 79, 0.8)' }}
+                onClick={() => scrollToSection('contact')}
+                whileHover={{ y: -2, boxShadow: '0 14px 38px rgba(255,1,79,0.55)' }}
                 whileTap={{ scale: 0.97 }}
-                className="hover-icon-reverse focus-ring cursor-pointer inline-flex items-center gap-2.5 px-6 py-3.5 min-h-[46px] text-sm font-medium text-[#E4E6EA] rounded-full border border-white/20 bg-white/[0.03] hover:bg-[#FF014F]/[0.08] hover:text-white transition-all duration-300"
+                className="ripple-btn hover-icon-reverse focus-ring cursor-pointer inline-flex items-center gap-2.5 px-7 py-3.5 min-h-[46px] text-sm font-semibold text-white rounded-full shadow-[0_8px_30px_rgba(255,1,79,0.4)] transition-all duration-300"
+                style={{
+                  background: 'linear-gradient(135deg, #B8003A 0%, #D60044 55%, #E60047 100%)',
+                }}
               >
-                <span className="icon-slide text-[#FF014F]" aria-hidden="true">
-                  <FiTerminal size={15} className="icon-primary" />
-                  <FiTerminal size={15} className="icon-secondary" />
+                <span>Start a Project</span>
+                <span className="icon-slide" aria-hidden="true">
+                  <FiArrowRight size={15} className="icon-primary" />
+                  <FiArrowRight size={15} className="icon-secondary" />
                 </span>
-                <span>Hi! I Am {SITE_DATA.name}</span>
               </motion.button>
 
-              {/* Right Filled Gradient Pill: Download CV */}
+              <motion.button
+                type="button"
+                onClick={() => scrollToSection('portfolio')}
+                whileHover={{ y: -2, borderColor: 'rgba(255, 1, 79, 0.8)' }}
+                whileTap={{ scale: 0.97 }}
+                className="focus-ring cursor-pointer inline-flex items-center gap-2.5 px-6 py-3.5 min-h-[46px] text-sm font-medium text-soft rounded-full border border-ink/20 bg-ink/[0.03] hover:bg-[#FF014F]/[0.08] hover:text-ink transition-all duration-300"
+              >
+                View My Work
+              </motion.button>
+
+              {/* Secondary CV link */}
               <motion.a
                 href={SITE_DATA.cv}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ y: -2, boxShadow: '0 14px 38px rgba(255,1,79,0.55)' }}
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="ripple-btn hover-icon-reverse focus-ring inline-flex items-center gap-2.5 px-7 py-3.5 min-h-[46px] text-sm font-semibold text-white rounded-full shadow-[0_8px_30px_rgba(255,1,79,0.4)] transition-all duration-300"
-                style={{
-                  background: 'linear-gradient(135deg, #E60047 0%, #FF014F 55%, #FF2A6D 100%)',
-                }}
+                className="hover-icon-reverse focus-ring inline-flex items-center gap-2 px-2 py-3.5 min-h-[46px] text-sm font-medium text-soft underline decoration-[#FF014F]/60 underline-offset-4 transition-colors hover:text-ink"
               >
                 <span>Download CV</span>
                 <span className="icon-slide" aria-hidden="true">
@@ -311,12 +380,28 @@ const Hero = () => {
                   title={name}
                   whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.06 }}
                   whileTap={{ scale: 0.94 }}
-                  className="focus-ring flex items-center justify-center w-11 h-11 rounded-full border border-white/15 bg-white/[0.03] text-[#CFD0D4] hover:border-[#FF014F] hover:bg-[#FF014F]/15 hover:text-[#FF014F] hover:shadow-[0_0_22px_rgba(255,1,79,0.4)] transition-all duration-300"
+                  className="focus-ring flex items-center justify-center w-11 h-11 rounded-full border border-ink/15 bg-ink/[0.03] text-soft hover:border-[#FF014F] hover:bg-[#FF014F]/15 hover:text-accent-text hover:shadow-[0_0_22px_rgba(255,1,79,0.4)] transition-all duration-300"
                 >
                   <Icon size={17} aria-hidden="true" />
                 </motion.a>
               ))}
             </motion.div>
+
+            <ul
+              className="mt-7 flex flex-wrap gap-2"
+              aria-label="Core technologies"
+            >
+              {['React.js', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB', 'AI Agents'].map(
+                (technology) => (
+                  <li
+                    key={technology}
+                    className="rounded-full border border-ink/10 bg-ink/[0.04] px-3 py-1.5 text-xs font-medium text-soft"
+                  >
+                    {technology}
+                  </li>
+                ),
+              )}
+            </ul>
 
             {/* Bottom-left: Scroll to Explore | (↓) */}
             <motion.div
@@ -327,15 +412,15 @@ const Hero = () => {
             >
               <button
                 type="button"
-                onClick={() => scrollToSection('about')}
-                className="group focus-ring cursor-pointer inline-flex items-center gap-4 text-xs sm:text-sm font-medium text-[#CFD0D4] hover:text-white transition-colors rounded-full py-1"
+                onClick={() => scrollToSection('portfolio')}
+                className="group focus-ring cursor-pointer inline-flex items-center gap-4 text-xs sm:text-sm font-medium text-soft hover:text-ink transition-colors rounded-full py-1"
               >
                 <span>Scroll to Explore</span>
-                <span className="h-5 w-px bg-white/20" aria-hidden="true" />
+                <span className="h-5 w-px bg-ink/20" aria-hidden="true" />
                 <motion.span
                   animate={shouldReduceMotion ? undefined : { y: [0, 3, 0] }}
                   transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-                  className="flex items-center justify-center w-9 h-9 rounded-full border border-[#FF014F]/65 text-[#FF014F] group-hover:bg-[#FF014F] group-hover:text-white group-hover:border-[#FF014F] group-hover:shadow-[0_0_20px_rgba(255,1,79,0.55)] transition-all duration-300"
+                  className="flex items-center justify-center w-9 h-9 rounded-full border border-[#FF014F]/65 text-accent-text group-hover:bg-[#FF014F] group-hover:text-white group-hover:border-[#FF014F] group-hover:shadow-[0_0_20px_rgba(255,1,79,0.55)] transition-all duration-300"
                 >
                   <FiArrowDown size={14} aria-hidden="true" />
                 </motion.span>
@@ -348,13 +433,13 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1 lg:order-2 lg:col-span-6 relative flex items-center justify-center"
+            className="order-2 lg:col-span-6 relative flex flex-col items-center justify-center"
           >
             <div
               onMouseMove={handlePortraitMove}
               onMouseLeave={handlePortraitLeave}
               style={{ perspective: 900 }}
-              className="relative group w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[490px] xl:max-w-[530px] flex items-center justify-center py-4 lg:py-6"
+              className="relative group w-full max-w-[280px] sm:max-w-[400px] lg:max-w-[490px] xl:max-w-[530px] flex items-center justify-center py-4 lg:py-6"
             >
               {/* ── Multi-layer Crimson Halo & Ambient Glow near Portrait ── */}
               <div
@@ -377,7 +462,7 @@ const Hero = () => {
               />
               <div
                 aria-hidden="true"
-                className="absolute w-[310px] h-[310px] sm:w-[380px] sm:h-[380px] lg:w-[460px] lg:h-[460px] rounded-full border border-dashed border-white/[0.08] group-hover:border-[#FF014F]/35 transition-colors duration-500 pointer-events-none animate-[spin_28s_linear_infinite]"
+                className="absolute w-[310px] h-[310px] sm:w-[380px] sm:h-[380px] lg:w-[460px] lg:h-[460px] rounded-full border border-dashed border-ink/[0.08] group-hover:border-[#FF014F]/35 transition-colors duration-500 pointer-events-none animate-[spin_28s_linear_infinite]"
               />
 
               {/* ── Layered Display Typography Flanking Neck/Shoulders (matching Reeni reference) ── */}
@@ -385,10 +470,10 @@ const Hero = () => {
                 aria-hidden="true"
                 className="absolute inset-x-0 top-[35%] -translate-y-1/2 z-0 flex items-center justify-center gap-24 sm:gap-32 lg:gap-40 pointer-events-none select-none"
               >
-                <span className="font-display font-bold uppercase tracking-[0.06em] text-[30px] sm:text-[42px] lg:text-[50px] text-white/90 group-hover:text-white group-hover:-translate-x-1 transition-all duration-500 whitespace-nowrap drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)]">
+                <span className="font-display font-bold uppercase tracking-[0.06em] text-[30px] sm:text-[42px] lg:text-[50px] text-ink/80 group-hover:text-ink group-hover:-translate-x-1 transition-all duration-500 whitespace-nowrap drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)]">
                   FULL
                 </span>
-                <span className="font-display font-bold uppercase tracking-[0.06em] text-[30px] sm:text-[42px] lg:text-[50px] text-white/90 group-hover:text-white group-hover:translate-x-1 transition-all duration-500 whitespace-nowrap drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)]">
+                <span className="font-display font-bold uppercase tracking-[0.06em] text-[30px] sm:text-[42px] lg:text-[50px] text-ink/80 group-hover:text-ink group-hover:translate-x-1 transition-all duration-500 whitespace-nowrap drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)]">
                   STACK
                 </span>
               </div>
@@ -398,10 +483,38 @@ const Hero = () => {
                 style={shouldReduceMotion ? undefined : { rotateX, rotateY }}
                 className="relative z-10 w-full flex justify-center"
               >
+                <button
+                  type="button"
+                  onClick={toggleIntroduction}
+                  aria-pressed={introState === 'speaking'}
+                  aria-label={
+                    introState === 'speaking'
+                      ? 'Stop my spoken introduction'
+                      : 'Click to hear my introduction'
+                  }
+                  title={
+                    introState === 'speaking'
+                      ? 'Stop introduction'
+                      : 'Click to hear my introduction'
+                  }
+                  className="focus-ring group/intro relative block w-full cursor-pointer rounded-[2rem]"
+                >
+                  {introState === 'speaking' && !shouldReduceMotion && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="intro-ring pointer-events-none absolute left-1/2 top-[38%] h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#FF014F]/50 sm:h-72 sm:w-72"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="intro-ring intro-ring-delay pointer-events-none absolute left-1/2 top-[38%] h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FF014F]/40 sm:h-72 sm:w-72"
+                      />
+                    </>
+                  )}
                 <img
                   src="/assets/hero-portrait.webp"
-                  alt="Sohail Shabbir — Full Stack Developer and Software Engineer"
-                  title="Sohail Shabbir | Full Stack Developer & Software Engineer"
+                  alt="Portrait of Sohail Shabbir, Full Stack Developer"
+                  title="Sohail Shabbir | Full Stack Developer, AI Agents and Automation"
                   width={516}
                   height={483}
                   loading="eager"
@@ -411,8 +524,31 @@ const Hero = () => {
                     WebkitMaskImage: 'linear-gradient(to bottom, black 74%, transparent 100%)',
                     maskImage: 'linear-gradient(to bottom, black 74%, transparent 100%)',
                   }}
-                  className="w-[88%] sm:w-[90%] lg:w-[92%] h-auto max-h-[380px] sm:max-h-[460px] lg:max-h-[540px] object-contain object-bottom select-none transition-all duration-500 group-hover:scale-[1.03] drop-shadow-[0_0_28px_rgba(255,1,79,0.3)] group-hover:drop-shadow-[0_0_48px_rgba(255,1,79,0.55)]"
+                  className="mx-auto w-[88%] sm:w-[90%] lg:w-[92%] h-auto max-h-[300px] sm:max-h-[460px] lg:max-h-[540px] object-contain object-bottom select-none transition-all duration-500 group-hover:scale-[1.03] drop-shadow-[0_0_28px_rgba(255,1,79,0.3)] group-hover:drop-shadow-[0_0_48px_rgba(255,1,79,0.55)]"
                 />
+                  <span className="absolute bottom-14 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#D60044] px-4 py-2 text-xs font-semibold text-white shadow-[0_10px_28px_rgba(214,0,68,0.45)] transition-transform duration-300 group-hover/intro:scale-105 sm:bottom-16 sm:text-sm">
+                    {introState === 'speaking' ? (
+                      <>
+                        <span className="flex h-3.5 items-center gap-[3px]" aria-hidden="true">
+                          {[0, 1, 2, 3].map((bar) => (
+                            <span
+                              key={bar}
+                              className={`w-[3px] rounded-full bg-white ${shouldReduceMotion ? 'h-2.5' : 'intro-bar h-3.5'}`}
+                              style={shouldReduceMotion ? undefined : { animationDelay: `${bar * 0.14}s` }}
+                            />
+                          ))}
+                        </span>
+                        Stop introduction
+                        <FiSquare size={12} aria-hidden="true" />
+                      </>
+                    ) : (
+                      <>
+                        <FiPlay size={13} aria-hidden="true" />
+                        Click to hear my introduction
+                      </>
+                    )}
+                  </span>
+                </button>
               </motion.div>
 
               {/* ── Outlined Foreground Watermark Across Lower Torso (matching Reeni reference) ── */}
@@ -424,6 +560,18 @@ const Hero = () => {
                   FULL STACK DEVELOPER
                 </span>
               </div>
+            </div>
+            <div aria-live="polite" className="relative z-10 mx-auto mt-2 w-full max-w-md px-2 text-center lg:min-h-[4.5rem]">
+              {introState === 'speaking' && (
+                <p className="rounded-2xl border border-ink/10 bg-dark-100/80 px-4 py-3 text-xs leading-relaxed text-soft backdrop-blur sm:text-sm">
+                  {INTRO_SCRIPT}
+                </p>
+              )}
+              {introState === 'unavailable' && (
+                <p className="rounded-2xl border border-ink/10 bg-dark-100/80 px-4 py-3 text-xs leading-relaxed text-soft backdrop-blur sm:text-sm">
+                  Spoken introduction isn&apos;t available in this browser — but the short version is: {INTRO_SCRIPT}
+                </p>
+              )}
             </div>
           </motion.div>
 

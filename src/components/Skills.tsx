@@ -8,12 +8,15 @@ import {
   SiCss,
   SiHtml5,
   SiJavascript,
+  SiExpress,
   SiLinux,
   SiMongodb,
+  SiNextdotjs,
   SiN8N,
   SiNodedotjs,
   SiPython,
   SiReact,
+  SiTailwindcss,
   SiTypescript,
 } from 'react-icons/si';
 
@@ -27,16 +30,40 @@ interface SkillItem {
 
 const SKILLS: SkillItem[] = [
   {
+    name: 'AI Agents & Automation',
+    description: 'Build AI agents and workflow automations for real business tasks.',
+    icon: FiCpu,
+    color: '#FF3B7B',
+  },
+  {
     name: 'React',
     description: 'Build interactive interfaces with reusable components.',
     icon: SiReact,
     color: '#61DAFB',
   },
   {
+    name: 'Next.js',
+    description: 'Build fast, SEO-friendly React applications and SaaS products.',
+    icon: SiNextdotjs,
+    color: '#FFFFFF',
+  },
+  {
     name: 'Node.js',
     description: 'Create server-side apps and APIs with JavaScript.',
     icon: SiNodedotjs,
     color: '#339933',
+  },
+  {
+    name: 'Express.js',
+    description: 'Build secure REST APIs and scalable backend services.',
+    icon: SiExpress,
+    color: '#FFFFFF',
+  },
+  {
+    name: 'Tailwind CSS',
+    description: 'Create responsive, polished interfaces quickly and consistently.',
+    icon: SiTailwindcss,
+    color: '#38BDF8',
   },
   {
     name: 'TypeScript',
@@ -80,7 +107,7 @@ const SKILLS: SkillItem[] = [
     color: '#47A248',
   },
   {
-    name: 'RAG AI Training',
+    name: 'RAG Systems',
     description: 'Ground AI responses in relevant retrieved information.',
     icon: FiSearch,
   },
@@ -162,17 +189,17 @@ const Skills = () => {
           transition={{ duration: 0.5, ease: 'easeOut' }}
           className="mx-auto mb-10 max-w-2xl text-center sm:mb-14"
         >
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-[#FF014F] sm:text-sm">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-accent-text sm:text-sm">
             Tools of the trade
           </p>
           <h2
             id="skills-title"
-            className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl"
+            className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl"
           >
-            Skills &amp; <span className="text-[#FF014F]">Technologies</span>
+            Skills &amp; <span className="text-accent-text">Technologies</span>
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-            The technologies and creative tools I use to build modern web products and AI-powered experiences.
+          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+            The technologies I use to build modern web products, SaaS platforms, AI agents, and automations.
           </p>
         </motion.header>
 
@@ -219,7 +246,7 @@ const Skills = () => {
                         />
                       )
                     )}
-                    <span className="text-xs font-semibold leading-snug text-[#CFD0D4] sm:text-sm">
+                    <span className="text-xs font-semibold leading-snug text-soft sm:text-sm">
                       {skill.name}
                     </span>
                   </span>

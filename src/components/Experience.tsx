@@ -70,20 +70,23 @@ const ExperienceCard = ({
               <FiBriefcase aria-hidden="true" size={13} />
               {exp.focusTag}
             </span>
-            <h3 className="mt-2 text-lg font-bold leading-snug text-white transition-colors group-hover:text-[#FF3B7B] sm:text-xl">
+            <h3 className="mt-2 text-lg font-bold leading-snug text-ink transition-colors group-hover:text-accent-text sm:text-xl">
               {exp.role}
             </h3>
-            <p className="mt-0.5 text-sm font-semibold text-[#FF3B7B]">
+            <p className="mt-0.5 text-sm font-semibold text-accent-text">
               {exp.company}
+              {exp.period ? (
+                <span className="font-medium text-muted"> · {exp.period}</span>
+              ) : null}
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-[#A1A1AA] sm:text-[13px]">
+            <p className="mt-2 text-xs leading-relaxed text-muted sm:text-[13px]">
               {exp.summary}
             </p>
 
-            <div className="my-3 h-px bg-white/[0.08]" aria-hidden="true" />
+            <div className="my-3 h-px bg-ink/[0.08]" aria-hidden="true" />
 
-            <div className="flex items-center gap-2 text-[11px] font-semibold text-[#D4D4D8]">
-              <FiZap aria-hidden="true" className="shrink-0 text-[#FF014F]" />
+            <div className="flex items-center gap-2 text-[11px] font-semibold text-soft">
+              <FiZap aria-hidden="true" className="shrink-0 text-accent-text" />
               <span>Key Technologies</span>
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -154,7 +157,7 @@ const ExperienceCard = ({
               </li>
             ))}
           </ul>
-          <div className="mt-auto flex flex-wrap gap-1.5 border-t border-white/10 pt-3">
+          <div className="mt-auto flex flex-wrap gap-1.5 border-t border-ink/10 pt-3">
             {exp.technologies.map((technology) => (
               <span key={technology} className="experience-card__tag">
                 {technology}
@@ -206,17 +209,17 @@ const Experience = () => {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-12 max-w-2xl text-center lg:mb-14"
         >
-          <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-[#FF014F]/45 bg-[#FF014F]/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF3B7B] sm:text-xs">
+          <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-[#FF014F]/45 bg-[#FF014F]/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-accent-text sm:text-xs">
             <FiBriefcase aria-hidden="true" size={15} />
             Work Experience
           </p>
           <h2
             id="experience-title"
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight leading-[1.15]"
           >
-            Experience & <span className="text-[#FF014F]">Impact</span>
+            Experience & <span className="text-accent-text">Impact</span>
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
             {EXPERIENCE_INTRO}
           </p>
           <div
@@ -252,7 +255,7 @@ const Experience = () => {
                   />
                 </div>
 
-                <span className="relative z-10 col-start-1 row-start-1 flex h-12 w-12 items-center justify-center rounded-full border border-[#FF014F]/50 bg-[#0A0A0E] text-[#FF3B7B] shadow-[0_0_0_6px_#060608,0_0_24px_rgba(255,1,79,0.2)] lg:col-start-2">
+                <span className="relative z-10 col-start-1 row-start-1 flex h-12 w-12 items-center justify-center rounded-full border border-[#FF014F]/50 bg-dark text-accent-text shadow-[0_0_0_6px_rgb(var(--surface-rgb)),0_0_24px_rgba(255,1,79,0.2)] lg:col-start-2">
                   <FiBriefcase size={18} aria-hidden="true" />
                 </span>
               </div>

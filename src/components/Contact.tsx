@@ -183,13 +183,13 @@ const Contact = () => {
   };
 
   const inputClassName =
-    'mt-2 min-h-12 w-full rounded-xl border border-white/10 bg-[#0A0A0E] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/35 focus:border-[#FF014F] focus:ring-2 focus:ring-[#FF014F]/20 disabled:cursor-not-allowed disabled:opacity-60';
+    'mt-2 min-h-12 w-full rounded-xl border border-ink/10 bg-dark px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink/65 focus:border-[#FF014F] focus:ring-2 focus:ring-[#FF014F]/20 disabled:cursor-not-allowed disabled:opacity-60';
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative w-full overflow-hidden bg-dark py-20 lg:py-28"
+      className="relative w-full overflow-hidden bg-dark pb-28 pt-20 lg:py-28"
     >
       <div
         aria-hidden="true"
@@ -208,18 +208,18 @@ const Contact = () => {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-12 max-w-2xl text-center lg:mb-14"
         >
-          <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-[#FF014F]/45 bg-[#FF014F]/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF3B7B] sm:text-xs">
+          <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-[#FF014F]/45 bg-[#FF014F]/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-accent-text sm:text-xs">
             <FiMail aria-hidden="true" size={15} />
             Get in touch
           </p>
           <h2
             id="contact-title"
-            className="text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl"
+            className="text-3xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-5xl"
           >
-            Let&apos;s Start a <span className="text-[#FF014F]">Conversation</span>
+            Let&apos;s Start a <span className="text-accent-text">Conversation</span>
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-            Send a message using the form, or reach out directly through WhatsApp.
+          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+            Tell me about your web product, AI agent, or automation idea — or reach out directly through WhatsApp.
           </p>
           <div
             aria-hidden="true"
@@ -233,12 +233,12 @@ const Contact = () => {
             whileInView={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.45 }}
-            className="rounded-2xl border border-white/10 bg-[#111115] p-6 sm:p-8"
+            className="rounded-2xl border border-ink/10 bg-dark-100 p-6 sm:p-8"
           >
-            <h3 className="text-xl font-bold text-white sm:text-2xl">
+            <h3 className="text-xl font-bold text-ink sm:text-2xl">
               Have a project in mind?
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               I&apos;m happy to discuss projects, collaborations, or ideas. Choose
               whichever contact method works best for you.
             </p>
@@ -246,14 +246,14 @@ const Contact = () => {
             <div className="mt-8 space-y-4">
               <a
                 href={`mailto:${SITE_DATA.email}`}
-                className="focus-ring flex min-h-14 items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[#FF014F]/50 hover:bg-[#FF014F]/5"
+                className="focus-ring flex min-h-14 items-center gap-4 rounded-xl border border-ink/10 bg-ink/[0.03] p-4 transition-colors hover:border-[#FF014F]/50 hover:bg-[#FF014F]/5"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FF014F]/10 text-[#FF3B7B]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FF014F]/10 text-accent-text">
                   <FiMail aria-hidden="true" size={18} />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-xs text-[#A1A1AA]">Email</span>
-                  <span className="block break-all text-sm font-medium text-white">
+                  <span className="block text-xs text-muted">Email</span>
+                  <span className="block break-all text-sm font-medium text-ink">
                     {SITE_DATA.email}
                   </span>
                 </span>
@@ -263,22 +263,22 @@ const Contact = () => {
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-ring flex min-h-14 items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[#FF014F]/50 hover:bg-[#FF014F]/5"
+                className="focus-ring flex min-h-14 items-center gap-4 rounded-xl border border-ink/10 bg-ink/[0.03] p-4 transition-colors hover:border-[#FF014F]/50 hover:bg-[#FF014F]/5"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FF014F]/10 text-[#FF3B7B]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FF014F]/10 text-accent-text">
                   <FaWhatsapp aria-hidden="true" size={18} />
                 </span>
                 <span>
-                  <span className="block text-xs text-[#A1A1AA]">WhatsApp</span>
-                  <span className="block text-sm font-medium text-white">
+                  <span className="block text-xs text-muted">WhatsApp</span>
+                  <span className="block text-sm font-medium text-ink">
                     {SITE_DATA.phone}
                   </span>
                 </span>
               </a>
             </div>
 
-            <div className="mt-8 border-t border-white/10 pt-6">
-              <h4 className="text-sm font-semibold text-white">
+            <div className="mt-8 border-t border-ink/10 pt-6">
+              <h4 className="text-sm font-semibold text-ink">
                 Connect with me
               </h4>
               <div className="mt-3 grid grid-cols-2 gap-2">
@@ -289,11 +289,11 @@ const Contact = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Visit my ${name} profile`}
-                    className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 text-xs font-medium text-[#D4D4D8] transition-colors hover:border-[#FF014F]/50 hover:bg-[#FF014F]/10 hover:text-white"
+                    className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-xl border border-ink/10 bg-ink/[0.03] px-3 text-xs font-medium text-soft transition-colors hover:border-[#FF014F]/50 hover:bg-[#FF014F]/10 hover:text-ink"
                   >
                     <SocialIcon
                       aria-hidden="true"
-                      className="shrink-0 text-[#FF3B7B]"
+                      className="shrink-0 text-accent-text"
                       size={16}
                     />
                     {name}
@@ -308,16 +308,16 @@ const Contact = () => {
             whileInView={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="rounded-2xl border border-white/10 bg-[#111115] p-6 sm:p-8"
+            className="rounded-2xl border border-ink/10 bg-dark-100 p-6 sm:p-8"
           >
-            <div className="mb-6 border-b border-white/10 pb-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF3B7B]">
+            <div className="mb-6 border-b border-ink/10 pb-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent-text">
                 Contact form
               </p>
-              <h3 className="mt-2 text-xl font-bold text-white sm:text-2xl">
+              <h3 className="mt-2 text-xl font-bold text-ink sm:text-2xl">
                 Tell me about your project
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 Share a question, project, or idea. I&apos;ll reply to the email
                 address you provide.
               </p>
@@ -334,7 +334,7 @@ const Contact = () => {
                   role="alert"
                   tabIndex={-1}
                   aria-labelledby="contact-error-title"
-                  className="rounded-xl border border-red-400/40 bg-red-500/10 p-4 text-sm text-red-100 outline-none focus:ring-2 focus:ring-red-300"
+                  className="rounded-xl border border-red-400/40 bg-red-500/10 p-4 text-sm status-error-text outline-none focus:ring-2 focus:ring-red-300"
                 >
                   <h3 id="contact-error-title" className="font-semibold">
                     Please check the following fields:
@@ -362,7 +362,7 @@ const Contact = () => {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="text-sm font-medium text-white"
+                    className="text-sm font-medium text-ink"
                   >
                     Your name
                   </label>
@@ -391,7 +391,7 @@ const Contact = () => {
                   {errors.name && (
                     <p
                       id="contact-name-error"
-                      className="mt-1.5 text-xs text-red-300"
+                      className="mt-1.5 text-xs status-error-text"
                     >
                       {errors.name}
                     </p>
@@ -401,7 +401,7 @@ const Contact = () => {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="text-sm font-medium text-white"
+                    className="text-sm font-medium text-ink"
                   >
                     Email address
                   </label>
@@ -432,7 +432,7 @@ const Contact = () => {
                   {errors.email && (
                     <p
                       id="contact-email-error"
-                      className="mt-1.5 text-xs text-red-300"
+                      className="mt-1.5 text-xs status-error-text"
                     >
                       {errors.email}
                     </p>
@@ -443,7 +443,7 @@ const Contact = () => {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="text-sm font-medium text-white"
+                  className="text-sm font-medium text-ink"
                 >
                   Message
                 </label>
@@ -455,7 +455,7 @@ const Contact = () => {
                   name="message"
                   rows={6}
                   disabled={status.type === 'sending'}
-                  placeholder="What would you like to discuss?"
+                  placeholder="Tell me about your project, goals, and timeline…"
                   value={values.message}
                   onChange={(event) =>
                     updateField('message', event.target.value)
@@ -476,7 +476,7 @@ const Contact = () => {
                 {errors.message && (
                   <p
                     id="contact-message-error"
-                    className="mt-1.5 text-xs text-red-300"
+                    className="mt-1.5 text-xs status-error-text"
                   >
                     {errors.message}
                   </p>
@@ -486,7 +486,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={status.type === 'sending'}
-                className="focus-ring inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FF014F] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(255,1,79,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#D60044] hover:shadow-[0_12px_32px_rgba(255,1,79,0.3)] disabled:translate-y-0 disabled:cursor-wait disabled:opacity-70 disabled:shadow-none sm:w-auto sm:min-w-[180px]"
+                className="focus-ring inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#D60044] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(255,1,79,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#B8003A] hover:shadow-[0_12px_32px_rgba(255,1,79,0.3)] disabled:translate-y-0 disabled:cursor-wait disabled:opacity-70 disabled:shadow-none sm:w-auto sm:min-w-[180px]"
               >
                 {status.type === 'sending' ? (
                   <FiLoader
@@ -506,10 +506,10 @@ const Contact = () => {
                   aria-live={status.type === 'error' ? 'assertive' : 'polite'}
                   className={`flex items-start gap-2 rounded-xl border p-3 text-sm ${
                     status.type === 'success'
-                      ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-100'
+                      ? 'border-emerald-400/30 bg-emerald-500/10 status-success-text'
                       : status.type === 'partial'
-                        ? 'border-amber-400/30 bg-amber-500/10 text-amber-100'
-                        : 'border-red-400/30 bg-red-500/10 text-red-100'
+                        ? 'border-amber-400/30 bg-amber-500/10 status-warning-text'
+                        : 'border-red-400/30 bg-red-500/10 status-error-text'
                   }`}
                 >
                   {status.type === 'success' ? (

@@ -52,7 +52,7 @@ const WhatsAppWidget = () => {
   };
 
   return (
-    <div className="fixed bottom-5 right-4 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {isOpen && (
           <motion.aside
@@ -62,18 +62,18 @@ const WhatsAppWidget = () => {
             exit={shouldReduceMotion ? undefined : { opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.2 }}
             aria-label="WhatsApp message form"
-            className="w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-[#111115] shadow-2xl shadow-black/60"
+            className="max-h-[calc(100dvh-7rem)] w-[calc(100vw-2rem)] max-w-sm overflow-y-auto rounded-2xl border border-ink/10 bg-dark-100 shadow-2xl shadow-black/60"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 bg-[#17171D] p-4">
+            <div className="flex items-start justify-between gap-4 border-b border-ink/10 bg-dark-200 p-4">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]">
                   <FaWhatsapp aria-hidden="true" size={21} />
                 </span>
                 <div>
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-bold text-ink">
                     Message me on WhatsApp
                   </p>
-                  <p className="mt-0.5 text-xs text-white/60">
+                  <p className="mt-0.5 text-xs text-ink/60">
                     {SITE_DATA.phone}
                   </p>
                 </div>
@@ -82,7 +82,7 @@ const WhatsAppWidget = () => {
                 type="button"
                 onClick={closePanel}
                 aria-label="Close WhatsApp message form"
-                className="focus-ring inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                className="focus-ring inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink/70 transition-colors hover:bg-ink/10 hover:text-ink"
               >
                 <FiX aria-hidden="true" size={18} />
               </button>
@@ -91,7 +91,7 @@ const WhatsAppWidget = () => {
             <form onSubmit={handleSubmit} className="p-4">
               <label
                 htmlFor="whatsapp-message"
-                className="text-xs font-medium text-white/80"
+                className="text-xs font-medium text-ink/80"
               >
                 Your message
               </label>
@@ -103,7 +103,7 @@ const WhatsAppWidget = () => {
                 rows={4}
                 required
                 placeholder="Write a message to start the conversation…"
-                className="mt-2 min-h-24 w-full resize-y rounded-xl border border-white/10 bg-[#0A0A0E] px-3 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/35 focus:border-[#25D366] focus:ring-2 focus:ring-[#25D366]/20"
+                className="mt-2 min-h-24 w-full resize-y rounded-xl border border-ink/10 bg-dark px-3 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-[#25D366] focus:ring-2 focus:ring-[#25D366]/20"
               />
               <button
                 type="submit"
@@ -125,7 +125,7 @@ const WhatsAppWidget = () => {
         aria-label={isOpen ? 'Close WhatsApp form' : 'Open WhatsApp form'}
         aria-expanded={isOpen}
         aria-controls={isOpen ? 'whatsapp-widget-panel' : undefined}
-        className="focus-ring inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-[#071B0D] shadow-lg shadow-black/40 transition-transform hover:scale-105"
+        className="focus-ring inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] sm:h-14 sm:w-14 text-[#071B0D] shadow-lg shadow-black/40 transition-transform hover:scale-105"
       >
         {isOpen ? (
           <FiX aria-hidden="true" size={23} />

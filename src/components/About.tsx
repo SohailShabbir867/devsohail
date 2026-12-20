@@ -33,15 +33,15 @@ const About = () => {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-2xl mx-auto mb-12 lg:mb-16"
         >
-          <p className="mb-3 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.28em] text-[#FF014F]">
+          <p className="mb-3 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.28em] text-accent-text">
             About Me
           </p>
-          <h2 id="about-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
+          <h2 id="about-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight leading-[1.15]">
             Who Am I &amp;
             <br />
-            What I <span className="text-[#FF014F]">Engineer</span>
+            What I <span className="text-accent-text">Engineer</span>
           </h2>
-          <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#878787]">
+          <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-muted">
             {ABOUT_INTRO}
           </p>
         </motion.div>
@@ -59,12 +59,12 @@ const About = () => {
           >
             {ABOUT_HIGHLIGHTS.map((item) => (
               <div key={item.id} className="group">
-                <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-[#FF014F] transition-colors duration-300">
+                <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-accent-text transition-colors duration-300">
                   {item.title}
                 </h3>
 
                 {item.description && (
-                  <p className="mt-1 text-sm sm:text-[15px] leading-relaxed text-[#CFD0D4]/85">
+                  <p className="mt-1 text-sm sm:text-[15px] leading-relaxed text-soft/85">
                     {item.description}
                   </p>
                 )}
@@ -82,14 +82,14 @@ const About = () => {
                           aria-hidden="true"
                           className="w-1.5 h-1.5 rounded-full bg-[#FF014F] shrink-0"
                         />
-                        <dt className="font-semibold text-white min-w-[68px]">
+                        <dt className="font-semibold text-ink min-w-[68px]">
                           {info.label}:
                         </dt>
-                        <dd className="text-[#CFD0D4]/85 break-words">
+                        <dd className="text-soft/85 break-words">
                           {info.href ? (
                             <a
                               href={info.href}
-                              className="hover:text-[#FF014F] transition-colors focus-ring rounded"
+                              className="hover:text-accent-text transition-colors focus-ring rounded"
                             >
                               {info.value}
                             </a>
@@ -147,10 +147,10 @@ const About = () => {
               />
 
               {/* Studio Portrait Frame */}
-              <div className="relative z-10 rounded-2xl overflow-hidden border border-white/10 group-hover:border-[#FF014F]/50 shadow-2xl shadow-black/80 transition-colors duration-500 bg-dark-100">
+              <div className="relative z-10 rounded-2xl overflow-hidden border border-ink/10 group-hover:border-[#FF014F]/50 shadow-2xl shadow-black/80 transition-colors duration-500 bg-dark-100">
                 <img
                   src="/assets/about-portrait.webp"
-                  alt="Sohail Shabbir — Full Stack Developer and Software Engineer from Pakistan"
+                  alt="Portrait of Sohail Shabbir, Full Stack Developer from Pakistan"
                   title="Sohail Shabbir | About Me"
                   width={1040}
                   height={791}
