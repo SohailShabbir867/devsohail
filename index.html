@@ -45,9 +45,11 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="profile" />
+    <!-- home-profile-og:start -->
     <meta property="profile:first_name" content="Sohail" />
     <meta property="profile:last_name" content="Shabbir" />
     <meta property="profile:username" content="devsohail" />
+    <!-- home-profile-og:end -->
     <meta property="og:url" content="https://devsohail.tech/" />
     <meta property="og:site_name" content="Sohail Shabbir — Dev Sohail" />
     <meta
@@ -70,6 +72,7 @@
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://devsohail.tech/" />
     <meta
       name="twitter:title"
       content="Sohail Shabbir — Full Stack Developer, AI Agents &amp; Automation"
@@ -89,17 +92,30 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/logo.png" />
     <link rel="apple-touch-icon" href="/assets/logo.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#FF014F" />
     <meta name="msapplication-TileColor" content="#0A0A0E" />
     <meta name="msapplication-TileImage" content="/assets/logo.png" />
 
-    <!-- Performance Hints -->
+    <!-- Performance Hints (only active fonts, non-blocking stylesheet load) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rajdhani:wght@600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <!-- home-lcp-preload:start -->
     <link
       rel="preload"
       as="image"
@@ -107,9 +123,10 @@
       type="image/webp"
       fetchpriority="high"
     />
+    <!-- home-lcp-preload:end -->
 
-    <!-- Structured Data (Google ProfilePage + Person + WebSite + Portfolio ItemList) -->
-    <script type="application/ld+json">
+    <!-- Structured Data (replaced per route during static prerender) -->
+    <script id="page-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
@@ -120,7 +137,7 @@
             "name": "Sohail Shabbir — Full Stack Developer | AI Agents & Automation",
             "description": "Portfolio of Sohail Shabbir (Dev Sohail), a remote Full Stack Developer from Pakistan building SaaS platforms, AI agents, automations, and web applications with React, Next.js, TypeScript, Node.js, and MongoDB.",
             "dateCreated": "2024-01-01T00:00:00+05:00",
-            "dateModified": "2026-12-20T00:00:00+05:00",
+            "dateModified": "2026-12-24T00:00:00+05:00",
             "inLanguage": "en-US",
             "isPartOf": {
               "@id": "https://devsohail.tech/#website"
@@ -249,7 +266,7 @@
                 "item": {
                   "@type": "WebApplication",
                   "name": "AI ResearchFlow",
-                  "url": "https://devsohail.tech/#portfolio",
+                  "url": "https://devsohail.tech/work/",
                   "applicationCategory": "UtilitiesApplication",
                   "operatingSystem": "Web",
                   "author": { "@id": "https://devsohail.tech/#person" },

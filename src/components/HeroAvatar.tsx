@@ -315,6 +315,7 @@ const HeroAvatar = () => {
               height={1118}
               loading="eager"
               decoding="sync"
+              fetchPriority="high"
               className={`pointer-events-none h-full w-full select-none object-contain object-bottom drop-shadow-[0_22px_36px_rgba(0,0,0,0.52)] transition-opacity duration-150 ${
                 videoStarted ? 'opacity-0' : 'opacity-100 avatar-breathe'
               }`}
@@ -326,7 +327,7 @@ const HeroAvatar = () => {
               src={INTRO_VIDEO_SRC}
               poster={INTRO_POSTER_SRC}
               playsInline
-              preload="metadata"
+              preload="none"
               onLoadedMetadata={(e) => {
                 const d = e.currentTarget.duration;
                 if (Number.isFinite(d) && d > 0) setDuration(d);
