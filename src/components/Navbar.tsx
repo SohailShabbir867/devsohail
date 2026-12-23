@@ -54,7 +54,7 @@ const Navbar = ({ activeRoute, onNavigate }: NavbarProps) => {
         <div className="flex h-16 items-center justify-between md:h-[76px]">
           {/* Left: Brand Lockup */}
           <a
-            href="#home"
+            href="/"
             onClick={(event) => handleNavClick(event, 'home')}
             className="focus-ring pointer-events-auto group relative z-10 flex items-center gap-2.5 rounded-xl"
           >
@@ -159,7 +159,7 @@ const Navbar = ({ activeRoute, onNavigate }: NavbarProps) => {
             </button>
 
             <a
-              href="#contact"
+              href="/contact/"
               onClick={(event) => handleNavClick(event, 'contact')}
               className="focus-ring hover-icon-reverse hidden min-h-[42px] items-center gap-1.5 rounded-full bg-[#D60044] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_6px_24px_rgba(255,1,79,0.38)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B8003A] sm:inline-flex"
             >
@@ -227,7 +227,7 @@ const Navbar = ({ activeRoute, onNavigate }: NavbarProps) => {
               })}
 
               <a
-                href="#contact"
+                href="/contact/"
                 onClick={(event) => handleNavClick(event, 'contact')}
                 className="focus-ring mt-2 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#D60044] px-6 py-3 text-sm font-semibold text-white shadow-[0_6px_22px_rgba(255,1,79,0.35)] hover:bg-[#B8003A]"
               >

@@ -32,7 +32,7 @@ const Footer = ({ activeRoute, onNavigate }: FooterProps) => {
               Got a project in mind?
             </p>
             <a
-              href="#contact"
+              href="/contact/"
               onClick={(event) => {
                 event.preventDefault();
                 onNavigate('contact');
@@ -44,7 +44,7 @@ const Footer = ({ activeRoute, onNavigate }: FooterProps) => {
           </div>
 
           <a
-            href="#contact"
+            href="/contact/"
             onClick={(event) => {
               event.preventDefault();
               onNavigate('contact');
@@ -60,7 +60,7 @@ const Footer = ({ activeRoute, onNavigate }: FooterProps) => {
         <div className="grid gap-10 py-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <a
-              href="#home"
+              href="/"
               onClick={(event) => {
                 event.preventDefault();
                 onNavigate('home');

@@ -246,7 +246,7 @@ const BlogPage = ({ activeSlug = null, onSelectPost, onNavigate }: BlogPageProps
               <p className="leading-relaxed">
                 Have a question or want to discuss engineering architecture?{' '}
                 <a
-                  href={`/#contact`}
+                  href="/contact/"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('contact');

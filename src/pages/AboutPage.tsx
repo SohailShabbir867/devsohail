@@ -176,7 +176,7 @@ const AboutPage = ({ onNavigate }: AboutPageProps) => {
                   <FiDownload size={15} aria-hidden="true" />
                 </a>
                 <a
-                  href="#contact"
+                  href="/contact/"
                   onClick={(event) => {
                     event.preventDefault();
                     onNavigate('contact');

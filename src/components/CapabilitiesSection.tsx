@@ -299,7 +299,7 @@ const CapabilitiesSection = ({
               </div>
               {onNavigate && (
                 <a
-                  href="#contact"
+                  href="/contact/"
                   onClick={(event) => {
                     event.preventDefault();
                     onNavigate('contact');

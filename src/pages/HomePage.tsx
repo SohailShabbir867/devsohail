@@ -121,7 +121,7 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
               {/* CTAs */}
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
-                  href="#work"
+                  href="/work/"
                   onClick={(event) => {
                     event.preventDefault();
                     onNavigate('work');
@@ -236,7 +236,7 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
             </div>
 
             <a
-              href="#work"
+              href="/work/"
               onClick={(event) => {
                 event.preventDefault();
                 onNavigate('work');
@@ -343,7 +343,7 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
               </div>
 
               <a
-                href="#about"
+                href="/about/"
                 onClick={(event) => {
                   event.preventDefault();
                   onNavigate('about');

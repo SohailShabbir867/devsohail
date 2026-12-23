@@ -19,51 +19,77 @@ import {
   type ProjectCategory,
 } from './data/constants';
 
-const resolveRouteFromLocation = (
+export const resolveRouteFromLocation = (
   pathname: string,
   hash: string,
-): { route: PageRoute; sectionId?: string; blogSlug?: string | null } => {
-  // 1. Real clean paths for SEO-indexed Blog pages (/blog/ and /blog/<slug>/)
+): { route: PageRoute; sectionId?: string; blogSlug?: string | null; wasLegacyHash?: boolean } => {
+  // 1. Real clean paths for all SEO-indexed pages
   const pathClean = pathname.replace(/\/+$/, '').trim();
+  const pathLower = pathClean.toLowerCase();
   const blogMatch = pathClean.match(/^\/blog\/([^/]+)$/i);
   if (blogMatch) {
     return { route: 'blog', blogSlug: decodeURIComponent(blogMatch[1]) };
   }
-  if (/^\/blog$/i.test(pathClean)) {
+  if (pathLower === '/blog') {
     return { route: 'blog', blogSlug: null };
   }
+  if (pathLower === '/work' || pathLower === '/projects' || pathLower === '/portfolio') {
+    return { route: 'work' };
+  }
+  if (pathLower === '/about') {
+    const cleanSection = hash.replace(/^#\/?/, '').trim().toLowerCase();
+    return {
+      route: 'about',
+      sectionId: ['experience', 'education', 'skills', 'journey'].includes(cleanSection)
+        ? cleanSection
+        : undefined,
+    };
+  }
+  if (pathLower === '/contact') {
+    return { route: 'contact' };
+  }
 
-  // 2. Hash routes (backward compatible & SPA section links)
+  // 2. Legacy hash routes (backward-compatible redirect to canonical clean URLs)
   const rawHash = hash.replace(/^#\/?/, '').trim();
   const cleanHash = rawHash.toLowerCase();
   if (cleanHash.startsWith('blog/')) {
-    return { route: 'blog', blogSlug: rawHash.slice(5).trim() || null };
+    return { route: 'blog', blogSlug: rawHash.slice(5).trim() || null, wasLegacyHash: true };
   }
   if (cleanHash === 'blog' || cleanHash === 'articles' || cleanHash === 'journal') {
-    return { route: 'blog', blogSlug: null };
+    return { route: 'blog', blogSlug: null, wasLegacyHash: true };
   }
   if (cleanHash === 'work' || cleanHash === 'projects' || cleanHash === 'portfolio') {
-    return { route: 'work' };
+    return { route: 'work', wasLegacyHash: true };
   }
   if (cleanHash === 'services') return { route: 'home', sectionId: 'services' };
-  if (cleanHash === 'about') return { route: 'about' };
-  if (cleanHash === 'experience') return { route: 'about', sectionId: 'experience' };
-  if (cleanHash === 'education') return { route: 'about', sectionId: 'education' };
-  if (cleanHash === 'skills') return { route: 'about', sectionId: 'skills' };
-  if (cleanHash === 'hobbies') return { route: 'about', sectionId: 'education' };
-  if (cleanHash === 'contact') return { route: 'contact' };
+  if (cleanHash === 'about') return { route: 'about', wasLegacyHash: true };
+  if (cleanHash === 'experience') return { route: 'about', sectionId: 'experience', wasLegacyHash: true };
+  if (cleanHash === 'education') return { route: 'about', sectionId: 'education', wasLegacyHash: true };
+  if (cleanHash === 'skills') return { route: 'about', sectionId: 'skills', wasLegacyHash: true };
+  if (cleanHash === 'hobbies') return { route: 'about', sectionId: 'journey', wasLegacyHash: true };
+  if (cleanHash === 'contact') return { route: 'contact', wasLegacyHash: true };
   return { route: 'home' };
 };
 
-const routeToUrl = (route: PageRoute, sectionId?: string, blogSlug?: string | null): string => {
+export const routeToUrl = (
+  route: PageRoute,
+  sectionId?: string,
+  blogSlug?: string | null,
+): string => {
   if (route === 'blog') {
     return blogSlug ? `/blog/${encodeURIComponent(blogSlug)}/` : '/blog/';
   }
-  if (sectionId) {
-    return `/#${sectionId}`;
+  const basePath = route === 'home' ? '/' : `/${route}/`;
+  return sectionId ? `${basePath}#${sectionId}` : basePath;
+};
+
+const routeToCanonicalUrl = (route: PageRoute, blogSlug?: string | null): string => {
+  if (route === 'blog') {
+    return blogSlug
+      ? `${SITE_DATA.domain}/blog/${encodeURIComponent(blogSlug)}/`
+      : `${SITE_DATA.domain}/blog/`;
   }
-  if (route === 'home') return '/';
-  return `/#${route}`;
+  return route === 'home' ? `${SITE_DATA.domain}/` : `${SITE_DATA.domain}/${route}/`;
 };
 
 interface AppProps {
@@ -82,29 +108,21 @@ function App({ initialRoute = 'home', initialBlogSlug = null }: AppProps) {
 
   const applyMeta = useCallback((route: PageRoute) => {
     const meta = PAGE_META[route];
+    const canonicalUrl = routeToCanonicalUrl(route);
     document.title = meta.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', meta.description);
-    const canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (canonicalEl) {
-      canonicalEl.setAttribute(
-        'href',
-        route === 'blog' ? `${SITE_DATA.domain}/blog/` : `${SITE_DATA.domain}/`,
-      );
-    }
-    const ogType = document.querySelector('meta[property="og:type"]');
-    if (ogType) ogType.setAttribute('content', route === 'blog' ? 'website' : 'profile');
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) {
-      ogUrl.setAttribute(
-        'href',
-        route === 'blog' ? `${SITE_DATA.domain}/blog/` : `${SITE_DATA.domain}/`,
-      );
-    }
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', meta.title);
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', meta.description);
+    const setAttr = (selector: string, attr: 'content' | 'href', value: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+    setAttr('meta[name="description"]', 'content', meta.description);
+    setAttr('link[rel="canonical"]', 'href', canonicalUrl);
+    setAttr('meta[property="og:type"]', 'content', route === 'home' ? 'profile' : 'website');
+    setAttr('meta[property="og:url"]', 'content', canonicalUrl);
+    setAttr('meta[property="og:title"]', 'content', meta.title);
+    setAttr('meta[property="og:description"]', 'content', meta.description);
+    setAttr('meta[name="twitter:url"]', 'content', canonicalUrl);
+    setAttr('meta[name="twitter:title"]', 'content', meta.title);
+    setAttr('meta[name="twitter:description"]', 'content', meta.description);
   }, []);
 
   const handleSelectBlogPost = useCallback(
@@ -198,13 +216,17 @@ function App({ initialRoute = 'home', initialBlogSlug = null }: AppProps) {
   );
 
   useEffect(() => {
-    const syncFromLocation = () => {
-      const { route, sectionId, blogSlug } = resolveRouteFromLocation(
+    const syncFromLocation = (isInitial = false) => {
+      const { route, sectionId, blogSlug, wasLegacyHash } = resolveRouteFromLocation(
         window.location.pathname,
         window.location.hash,
       );
       setActiveRoute(route);
       setActiveBlogSlug(route === 'blog' ? blogSlug ?? null : null);
+      if (wasLegacyHash) {
+        const canonicalPath = routeToUrl(route, sectionId, blogSlug);
+        window.history.replaceState(null, '', canonicalPath);
+      }
       if (route !== 'blog' || !blogSlug) {
         applyMeta(route);
       }
@@ -212,23 +234,24 @@ function App({ initialRoute = 'home', initialBlogSlug = null }: AppProps) {
         setTimeout(() => {
           document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
         }, 80);
-      } else {
+      } else if (!isInitial) {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
 
     const resolved = resolveRouteFromLocation(window.location.pathname, window.location.hash);
-    if (resolved.route !== 'home' || resolved.sectionId || resolved.blogSlug) {
-      syncFromLocation();
-    } else {
-      applyMeta('home');
+    if (resolved.wasLegacyHash || resolved.sectionId) {
+      syncFromLocation(true);
+    } else if (resolved.route !== 'blog' || !resolved.blogSlug) {
+      applyMeta(resolved.route);
     }
 
-    window.addEventListener('hashchange', syncFromLocation);
-    window.addEventListener('popstate', syncFromLocation);
+    const onLocationChange = () => syncFromLocation(false);
+    window.addEventListener('hashchange', onLocationChange);
+    window.addEventListener('popstate', onLocationChange);
     return () => {
-      window.removeEventListener('hashchange', syncFromLocation);
-      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', onLocationChange);
+      window.removeEventListener('popstate', onLocationChange);
       if (transitionTimerRef.current !== null) {
         window.clearTimeout(transitionTimerRef.current);
       }
@@ -249,7 +272,7 @@ function App({ initialRoute = 'home', initialBlogSlug = null }: AppProps) {
         <Navbar activeRoute={activeRoute} onNavigate={(route) => navigate(route)} />
 
         <main id="main-content" className="flex-1">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={activeRoute}
               initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}

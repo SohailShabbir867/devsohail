@@ -54,7 +54,7 @@ const CtaBanner = ({ onNavigate }: CtaBannerProps) => {
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
-                  href="#contact"
+                  href="/contact/"
                   onClick={(event) => {
                     event.preventDefault();
                     onNavigate('contact');

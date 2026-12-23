@@ -131,33 +131,33 @@ export const PAGE_META: Record<PageRoute, { title: string; description: string }
       'Sohail Shabbir is a remote Full Stack Developer from Pakistan building SaaS platforms, AI agents, TypeScript MCP servers, and automations with MERN.',
   },
   work: {
-    title: 'Selected Work & Projects | Sohail Shabbir — devsohail.tech',
+    title: 'Projects & Case Studies | Sohail Shabbir — Full Stack & AI',
     description:
-      'Explore full-stack MERN apps, AI agents, TypeScript MCP servers, and client SaaS builds engineered by Sohail Shabbir.',
+      'Explore full-stack MERN apps, AI agents, TypeScript MCP servers, and client SaaS platforms like C17 Speed-to-Lead and DailyBlogs built by Sohail Shabbir.',
   },
   blog: {
-    title: 'Engineering Blog & AI Insights | Sohail Shabbir — devsohail.tech',
+    title: 'Engineering Blog — MCP, AI Agents & Web Dev | Sohail Shabbir',
     description:
       'Technical deep dives on TypeScript MCP servers, production bug fixes, full-stack architecture, and data-backed analysis of AI coding agents in 2026.',
   },
   about: {
-    title: 'About Sohail Shabbir — Full Stack Software Engineer | devsohail.tech',
+    title: 'About Sohail Shabbir — Full Stack & AI Software Engineer',
     description:
-      'Learn about Sohail Shabbir’s journey, engineering experience at Blizon Technologies and Revona Technologies, education at IUB, skills, and interests.',
+      'Learn about Sohail Shabbir’s engineering experience at Blizon Technologies and Revona Technologies, BS Software Engineering at IUB, skills, and journey.',
   },
   contact: {
     title: 'Contact Sohail Shabbir — Hire a Full Stack & AI Developer',
     description:
-      'Start a project with Sohail Shabbir for SaaS platforms, AI web apps, MCP servers, workflow automations, or full-stack web engineering.',
+      'Hire Sohail Shabbir for remote SaaS platforms, MERN web apps, AI agents, TypeScript MCP servers, and n8n workflow automations. Replies within hours.',
   },
 };
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home',    route: 'home',    href: '/' },
-  { label: 'Work',    route: 'work',    href: '/#work' },
+  { label: 'Work',    route: 'work',    href: '/work/' },
   { label: 'Blog',    route: 'blog',    href: '/blog/' },
-  { label: 'About',   route: 'about',   href: '/#about' },
-  { label: 'Contact', route: 'contact', href: '/#contact' },
+  { label: 'About',   route: 'about',   href: '/about/' },
+  { label: 'Contact', route: 'contact', href: '/contact/' },
 ];
 
 export const ROLES = [
@@ -284,7 +284,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'React.js & Next.js TypeScript frontend paired with Express.js REST APIs, MongoDB + Supabase/PostgreSQL persistence, RBAC permission guards, and automated Speed-to-Lead workflow triggers.',
     outcome:
       'Built for private client operations at Blizon Technologies to cut inbound lead response times and centralize sales conversations in one dashboard. Public demo link is private — portfolio reference linked below.',
-    live: 'https://devsohail.tech/#work',
+    live: 'https://devsohail.tech/work/',
     liveLabel: 'Portfolio Reference',
     tags: ['Next.js', 'TypeScript', 'Node.js', 'Supabase', 'RBAC', 'Automation'],
   },
