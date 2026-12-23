@@ -12,6 +12,7 @@ import HeroAvatar from '../components/HeroAvatar';
 import Marquee from '../components/Marquee';
 import CapabilitiesSection from '../components/CapabilitiesSection';
 import CtaBanner from '../components/CtaBanner';
+import { BLOG_POSTS } from '../data/blogs';
 import {
   HOME_STATS,
   PORTFOLIO_PROJECTS,
@@ -32,9 +33,10 @@ const HERO_SOCIALS = [
 
 interface HomePageProps {
   onNavigate: (route: PageRoute, sectionId?: string, filter?: 'All' | ProjectCategory) => void;
+  onSelectBlogPost?: (slug: string) => void;
 }
 
-const HomePage = ({ onNavigate }: HomePageProps) => {
+const HomePage = ({ onNavigate, onSelectBlogPost }: HomePageProps) => {
   const shouldReduceMotion = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -65,15 +67,13 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
         </motion.div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
-          {/* Desktop Split Editorial Heading with generous clearance above avatar */}
+          {/* Single Visible Editorial H1 across Mobile & Desktop (Mobile-First SEO) */}
           <motion.div
             style={shouldReduceMotion ? undefined : { y: titleParallaxY }}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="sr-only mb-12 text-center lg:not-sr-only lg:mb-14"
+            initial={false}
+            className="mb-8 text-center sm:mb-10 lg:mb-14"
           >
-            <h1 className="font-serif text-7xl font-bold leading-[1.0] tracking-tight text-ink xl:text-[88px]">
+            <h1 className="font-serif text-5xl font-bold leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-7xl xl:text-[88px]">
               <span>{SITE_DATA.firstName}</span>{' '}
               <span className="italic font-semibold text-accent-text">
                 {SITE_DATA.lastName}
@@ -83,12 +83,7 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
 
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Left Intro Block */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="order-2 flex flex-col items-start lg:order-1 lg:col-span-5"
-            >
+            <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-5">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#FF014F]/40 bg-[#FF014F]/10 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent-text">
                 <span
                   aria-hidden="true"
@@ -96,17 +91,6 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
                 />
                 Available for new projects
               </span>
-
-              {/* Mobile visual display title (desktop H1 stays accessible via sr-only) */}
-              <p
-                aria-hidden="true"
-                className="mt-4 font-serif text-5xl font-bold leading-[1.02] tracking-tight text-ink sm:text-6xl lg:hidden"
-              >
-                {SITE_DATA.firstName}{' '}
-                <span className="italic font-semibold text-accent-text">
-                  {SITE_DATA.lastName}
-                </span>
-              </p>
 
               <p className="mt-5 font-serif text-xl font-medium italic leading-snug text-soft sm:text-2xl">
                 Full-Stack Developer · AI Agents · Automation Engineer
@@ -162,17 +146,12 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
                   </a>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
             {/* Right Interactive 3D Voice Avatar Stage (Clear vertical gap below heading) */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="order-1 lg:order-2 lg:col-span-7"
-            >
+            <div className="order-1 lg:order-2 lg:col-span-7">
               <HeroAvatar />
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -180,19 +159,13 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
       {/* ── SECTION 2: Dual-Row Scrolling Marquee ── */}
       <Marquee />
 
-      {/* ── SECTION 3: Minimal Work Archive CTA Strip (Projects live ONLY on #work!) ── */}
+      {/* ── SECTION 3: Minimal Work Archive CTA Strip (Projects live at /work/) ── */}
       <section
         aria-labelledby="work-archive-invite"
         className="relative w-full overflow-hidden border-b border-ink/[0.08] bg-dark py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.55 }}
-            className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end"
-          >
+          <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-accent-text">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FF014F]" aria-hidden="true" />
@@ -219,17 +192,20 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
                       ? PORTFOLIO_PROJECTS.length
                       : PORTFOLIO_PROJECTS.filter((p) => p.category === cat).length;
                   return (
-                    <button
+                    <a
                       key={cat}
-                      type="button"
-                      onClick={() => onNavigate('work', undefined, cat)}
+                      href="/work/"
+                      onClick={(event) => {
+                        event.preventDefault();
+                        onNavigate('work', undefined, cat);
+                      }}
                       className="focus-ring inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-ink/15 bg-dark-100/70 px-4 py-2 text-xs font-semibold text-soft transition-colors hover:border-[#FF014F]/60 hover:bg-[#FF014F]/10 hover:text-ink"
                     >
                       {cat}
                       <span className="font-mono text-[10.5px] text-accent-text">
                         {count}
                       </span>
-                    </button>
+                    </a>
                   );
                 })}
               </div>
@@ -250,7 +226,7 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
                 className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -262,13 +238,7 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Left Clean Studio Portrait */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
-              whileInView={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.55 }}
-              className="lg:col-span-5"
-            >
+            <div className="lg:col-span-5">
               <div className="relative overflow-hidden rounded-3xl border border-ink/10 shadow-2xl shadow-black/40">
                 <img
                   src="/assets/about-portrait.webp"
@@ -297,16 +267,10 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
                   </span>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right Open Editorial Bio + Hairline Metrics Row */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, x: 20 }}
-              whileInView={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.55 }}
-              className="lg:col-span-7"
-            >
+            <div className="lg:col-span-7">
               <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-accent-text">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FF014F]" aria-hidden="true" />
                 About Me
@@ -353,13 +317,96 @@ const HomePage = ({ onNavigate }: HomePageProps) => {
                 Read my story
                 <FiArrowRight size={16} aria-hidden="true" />
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ── SECTION 5 & 6: Upgraded Interactive Capabilities + Process ── */}
       <CapabilitiesSection showProcess onNavigate={(route) => onNavigate(route)} />
+
+      {/* ── SECTION 6.5: Latest Engineering Notes (Direct Internal Links for SEO) ── */}
+      <section
+        aria-labelledby="latest-blog-heading"
+        className="relative w-full border-t border-ink/[0.08] bg-dark-100/35 py-16 lg:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 border-b border-ink/10 pb-7 sm:flex-row sm:items-end">
+            <div>
+              <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-accent-text">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF014F]" aria-hidden="true" />
+                Engineering Blog
+              </p>
+              <h2
+                id="latest-blog-heading"
+                className="mt-2 font-serif text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl lg:text-[2.2rem]"
+              >
+                Latest technical <span className="italic text-accent-text">writing</span>
+              </h2>
+            </div>
+            <a
+              href="/blog/"
+              onClick={(event) => {
+                event.preventDefault();
+                onNavigate('blog');
+              }}
+              className="focus-ring inline-flex items-center gap-2 text-sm font-semibold text-accent-text transition-all hover:gap-3"
+            >
+              View all articles
+              <FiArrowRight size={15} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="grid gap-8 pt-8 md:grid-cols-2">
+            {BLOG_POSTS.slice(0, 2).map((post) => (
+              <article
+                key={post.slug}
+                className="flex flex-col justify-between border-b border-ink/10 pb-6 md:border-b-0 md:pb-0"
+              >
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                    <span className="text-accent-text">{post.category}</span> · {post.readingTime}
+                  </p>
+                  <h3 className="mt-2.5 font-serif text-xl font-bold leading-snug text-ink sm:text-2xl">
+                    <a
+                      href={`/blog/${post.slug}/`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        if (onSelectBlogPost) {
+                          onSelectBlogPost(post.slug);
+                        } else {
+                          onNavigate('blog');
+                        }
+                      }}
+                      className="focus-ring transition-colors hover:text-accent-text"
+                    >
+                      {post.title}
+                    </a>
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                    {post.excerpt}
+                  </p>
+                </div>
+                <a
+                  href={`/blog/${post.slug}/`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    if (onSelectBlogPost) {
+                      onSelectBlogPost(post.slug);
+                    } else {
+                      onNavigate('blog');
+                    }
+                  }}
+                  className="focus-ring mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent-text transition-all hover:gap-3"
+                >
+                  Read article
+                  <FiArrowRight size={14} aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ── SECTION 7: Conversion CTA Banner ── */}
       <CtaBanner onNavigate={(route) => onNavigate(route)} />

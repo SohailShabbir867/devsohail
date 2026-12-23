@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from 'framer-motion';
 import { FiArrowRight } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { SOCIAL_LINKS, type PageRoute } from '../data/constants';
@@ -8,19 +7,13 @@ interface CtaBannerProps {
 }
 
 const CtaBanner = ({ onNavigate }: CtaBannerProps) => {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       aria-labelledby="cta-banner-heading"
       className="relative w-full overflow-hidden bg-dark py-16 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        <div
           className="relative overflow-hidden rounded-[2rem] border border-[#FF014F]/25 bg-gradient-to-br from-[#121016] via-[#190c13] to-[#0a0a0e] px-6 py-12 text-white shadow-2xl shadow-black/60 sm:px-10 lg:px-14 lg:py-16"
         >
           {/* Ambient crimson flares */}
@@ -98,7 +91,7 @@ const CtaBanner = ({ onNavigate }: CtaBannerProps) => {
               />
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

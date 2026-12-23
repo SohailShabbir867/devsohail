@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { FiArrowLeft, FiArrowRight, FiExternalLink } from 'react-icons/fi';
 import CtaBanner from '../components/CtaBanner';
 import { BLOG_AUTHOR, BLOG_POSTS, countPostWords } from '../data/blogs';
@@ -12,17 +11,17 @@ interface BlogPageProps {
 }
 
 const formatDate = (iso: string) => {
-  const date = new Date(`${iso}T00:00:00`);
+  const date = new Date(`${iso}T00:00:00Z`);
   if (Number.isNaN(date.getTime())) return iso;
   return date.toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',
     year: 'numeric',
+    timeZone: 'UTC',
   });
 };
 
 const BlogPage = ({ activeSlug = null, onSelectPost, onNavigate }: BlogPageProps) => {
-  const shouldReduceMotion = useReducedMotion();
   const [selectedTag, setSelectedTag] = useState<'All' | string>('All');
 
   const activePost = useMemo(
@@ -53,6 +52,7 @@ const BlogPage = ({ activeSlug = null, onSelectPost, onNavigate }: BlogPageProps
     setMeta('meta[property="og:title"]', 'content', activePost.metaTitle);
     setMeta('meta[property="og:description"]', 'content', activePost.metaDescription);
     setMeta('meta[property="og:url"]', 'content', articleUrl);
+    setMeta('meta[name="twitter:url"]', 'content', articleUrl);
     setMeta('meta[name="twitter:title"]', 'content', activePost.metaTitle);
     setMeta('meta[name="twitter:description"]', 'content', activePost.metaDescription);
     setMeta('link[rel="canonical"]', 'href', articleUrl);
@@ -72,13 +72,16 @@ const BlogPage = ({ activeSlug = null, onSelectPost, onNavigate }: BlogPageProps
         inLanguage: 'en-US',
         url: articleUrl,
         mainEntityOfPage: articleUrl,
+        image: `${SITE_DATA.domain}/assets/og-cover.jpg`,
         author: {
           '@type': 'Person',
+          '@id': `${SITE_DATA.domain}/#person`,
           name: BLOG_AUTHOR.name,
           url: `${SITE_DATA.domain}/`,
         },
         publisher: {
           '@type': 'Person',
+          '@id': `${SITE_DATA.domain}/#person`,
           name: SITE_DATA.name,
           url: `${SITE_DATA.domain}/`,
         },
@@ -142,14 +145,17 @@ const BlogPage = ({ activeSlug = null, onSelectPost, onNavigate }: BlogPageProps
       <>
         <article className="w-full bg-dark pb-20 pt-28 text-ink lg:pt-36">
           <div className="mx-auto max-w-3xl px-5 sm:px-6">
-            <button
-              type="button"
-              onClick={() => onSelectPost(null)}
+            <a
+              href="/blog/"
+              onClick={(event) => {
+                event.preventDefault();
+                onSelectPost(null);
+              }}
               className="focus-ring inline-flex cursor-pointer items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-muted transition-colors hover:text-accent-text"
             >
               <FiArrowLeft size={14} aria-hidden="true" />
               Back to all articles
-            </button>
+            </a>
 
             <header className="mt-8 border-b border-ink/10 pb-8">
               <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-accent-text">
@@ -263,14 +269,17 @@ const BlogPage = ({ activeSlug = null, onSelectPost, onNavigate }: BlogPageProps
                   <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
                     Read next
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => onSelectPost(otherPost.slug)}
+                  <a
+                    href={`/blog/${otherPost.slug}/`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      onSelectPost(otherPost.slug);
+                    }}
                     className="focus-ring mt-1.5 inline-flex cursor-pointer items-center gap-2 text-left font-serif text-xl font-bold text-ink transition-colors hover:text-accent-text"
                   >
                     <span>{otherPost.title}</span>
                     <FiArrowRight size={17} aria-hidden="true" className="shrink-0" />
-                  </button>
+                  </a>
                 </div>
               )}
             </footer>
@@ -287,12 +296,7 @@ const BlogPage = ({ activeSlug = null, onSelectPost, onNavigate }: BlogPageProps
     <>
       <section className="w-full bg-dark pb-20 pt-28 text-ink lg:pt-36">
         <div className="mx-auto max-w-3xl px-5 sm:px-6">
-          <motion.header
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="border-b border-ink/10 pb-10"
-          >
+          <header className="border-b border-ink/10 pb-10">
             <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-accent-text">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FF014F]" aria-hidden="true" />
               Blog
@@ -325,16 +329,13 @@ const BlogPage = ({ activeSlug = null, onSelectPost, onNavigate }: BlogPageProps
                 );
               })}
             </div>
-          </motion.header>
+          </header>
 
           {/* Simple paragraph-style article list separated by thin hairlines */}
           <div className="divide-y divide-ink/10 border-b border-ink/10">
-            {visiblePosts.map((post, idx) => (
-              <motion.article
+            {visiblePosts.map((post) => (
+              <article
                 key={post.slug}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className="py-10"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
@@ -371,7 +372,7 @@ const BlogPage = ({ activeSlug = null, onSelectPost, onNavigate }: BlogPageProps
                   Read full article
                   <FiArrowRight size={15} aria-hidden="true" />
                 </a>
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>

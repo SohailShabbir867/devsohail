@@ -37,10 +37,10 @@ const CapabilitiesSection = ({
   onNavigate,
 }: CapabilitiesSectionProps) => {
   const shouldReduceMotion = useReducedMotion();
-  // Hybrid hover + click-pin + focus (accessible for mouse, keyboard, and touch!)
+  // Hybrid hover + click-pin + focus (defaults to item 0 so capabilities render on SSR & first paint)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [pinnedIndex, setPinnedIndex] = useState<number | null>(null);
-  const [mobileOpenIndex, setMobileOpenIndex] = useState<number | null>(null);
+  const [pinnedIndex, setPinnedIndex] = useState<number | null>(0);
+  const [mobileOpenIndex, setMobileOpenIndex] = useState<number | null>(0);
 
   const visibleIndex = hoveredIndex ?? pinnedIndex;
   const activeItem = visibleIndex !== null ? CAPABILITIES_DATA[visibleIndex] : null;
@@ -59,13 +59,7 @@ const CapabilitiesSection = ({
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.header
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-start justify-between gap-4 border-b border-ink/10 pb-7 lg:flex-row lg:items-end"
-        >
+        <header className="flex flex-col items-start justify-between gap-4 border-b border-ink/10 pb-7 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-accent-text">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FF014F]" aria-hidden="true" />
@@ -84,7 +78,7 @@ const CapabilitiesSection = ({
             From full-stack SaaS MVPs to AI agents, TypeScript MCP servers, and
             business automations — hover any row to inspect details.
           </p>
-        </motion.header>
+        </header>
 
         {/* Compact Hairline Index + Always-Centered Hover Detail Card */}
         <div
@@ -157,34 +151,30 @@ const CapabilitiesSection = ({
                     />
                   </button>
 
-                  {/* Inline Mobile Accordion Details (Tap to open/close) */}
-                  <AnimatePresence initial={false}>
-                    {isMobileOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.24 }}
-                        className="overflow-hidden lg:hidden"
-                      >
-                        <div className="pb-5 pl-11 pr-2">
-                          <p className="text-sm leading-relaxed text-muted">
-                            {item.description}
-                          </p>
-                          <div className="mt-3 flex flex-wrap gap-2">
-                            {item.deliverables.map((d) => (
-                              <span
-                                key={d}
-                                className="rounded-full border border-[#FF014F]/30 bg-[#FF014F]/10 px-3 py-1 font-mono text-[11px] font-medium text-accent-text"
-                              >
-                                {d}
-                              </span>
-                            ))}
-                          </div>
+                  {/* Inline Mobile Accordion Details (kept in DOM for full crawlability & zero SSR opacity-0) */}
+                  <div
+                    className={`grid transition-[grid-template-rows] duration-200 lg:hidden ${
+                      isMobileOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="pb-5 pl-11 pr-2">
+                        <p className="text-sm leading-relaxed text-muted">
+                          {item.description}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {item.deliverables.map((d) => (
+                            <span
+                              key={d}
+                              className="rounded-full border border-[#FF014F]/30 bg-[#FF014F]/10 px-3 py-1 font-mono text-[11px] font-medium text-accent-text"
+                            >
+                              {d}
+                            </span>
+                          ))}
                         </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               );
             })}
@@ -192,7 +182,7 @@ const CapabilitiesSection = ({
 
           {/* Right Hover-Only Detail Card (Always centered vertically & horizontally) */}
           <div className="relative hidden py-4 lg:col-span-7 lg:flex lg:min-h-[390px] lg:items-center lg:justify-center">
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} mode="wait">
               {activeItem && ActiveIcon ? (
                 <motion.aside
                   key={activeItem.number}
@@ -313,23 +303,14 @@ const CapabilitiesSection = ({
             </div>
 
             <div className="relative mt-10">
-              <motion.div
+              <div
                 aria-hidden="true"
-                initial={shouldReduceMotion ? false : { scaleX: 0 }}
-                whileInView={shouldReduceMotion ? undefined : { scaleX: 1 }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                style={{ transformOrigin: '0% 50%' }}
                 className="pointer-events-none absolute left-0 right-0 top-5 hidden h-px bg-gradient-to-r from-[#FF014F]/80 via-ink/25 to-[#FF014F]/80 lg:block"
               />
               <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-                {PROCESS_STEPS.map((step, index) => (
-                  <motion.li
+                {PROCESS_STEPS.map((step) => (
+                  <li
                     key={step.step}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-                    whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 'some' }}
-                    transition={{ duration: 0.45, delay: index * 0.08 }}
                     className="group relative transition-transform duration-300 hover:-translate-y-1"
                   >
                     <span className="relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#FF014F]/50 bg-dark font-mono text-xs font-bold text-accent-text shadow-[0_0_20px_rgba(255,1,79,0.2)] transition-all duration-300 group-hover:border-[#FF014F] group-hover:bg-[#D60044] group-hover:text-white group-hover:shadow-[0_0_26px_rgba(255,1,79,0.5)]">
@@ -341,7 +322,7 @@ const CapabilitiesSection = ({
                     <p className="mt-2 text-sm leading-relaxed text-muted">
                       {step.description}
                     </p>
-                  </motion.li>
+                  </li>
                 ))}
               </ol>
             </div>

@@ -41,7 +41,6 @@ const EducationShowcase = () => {
   const shouldReduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const activeEdu = EDUCATION_DATA[activeIndex];
   const activeMeta = EDU_META[activeIndex] ?? EDU_META[0];
 
   const stepPrev = () =>
@@ -174,7 +173,7 @@ const EducationShowcase = () => {
               </div>
 
               {/* Subtle Giant Editorial Year Watermark */}
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="wait">
                 <motion.span
                   key={`yr-${activeMeta.yearDisplay}`}
                   aria-hidden="true"
@@ -188,108 +187,101 @@ const EducationShowcase = () => {
                 </motion.span>
               </AnimatePresence>
 
-              {/* Active Degree Content Stage */}
-              <AnimatePresence mode="wait">
-                <motion.article
-                  key={activeEdu.degree}
-                  id={`edu-panel-${activeIndex}`}
-                  role="tabpanel"
-                  aria-labelledby={`edu-tab-${activeIndex}`}
-                  initial={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, y: 14 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, y: -10 }
-                  }
-                  transition={{ duration: shouldReduceMotion ? 0.1 : 0.26, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative z-10"
-                >
-                  {/* Meta Header Row */}
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#FF014F]/30 bg-[#FF014F]/10 text-accent-text">
-                        {activeEdu.featured ? (
-                          <FiBookOpen size={19} aria-hidden="true" />
-                        ) : (
-                          <FiAward size={19} aria-hidden="true" />
-                        )}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-dark-100 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-soft">
-                        <span
-                          aria-hidden="true"
-                          className={`h-1.5 w-1.5 rounded-full ${
-                            activeEdu.featured ? 'bg-emerald-400' : 'bg-[#FF014F]'
-                          }`}
-                        />
-                        {activeMeta.statusLabel}
+              {/* All Education Degree Panels kept in DOM for full search-engine crawlability */}
+              {EDUCATION_DATA.map((edu, idx) => {
+                const meta = EDU_META[idx] ?? EDU_META[0];
+                const isSelected = idx === activeIndex;
+                return (
+                  <article
+                    key={edu.degree}
+                    id={`edu-panel-${idx}`}
+                    role="tabpanel"
+                    aria-labelledby={`edu-tab-${idx}`}
+                    hidden={!isSelected}
+                    className="relative z-10"
+                  >
+                    {/* Meta Header Row */}
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#FF014F]/30 bg-[#FF014F]/10 text-accent-text">
+                          {edu.featured ? (
+                            <FiBookOpen size={19} aria-hidden="true" />
+                          ) : (
+                            <FiAward size={19} aria-hidden="true" />
+                          )}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-dark-100 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-soft">
+                          <span
+                            aria-hidden="true"
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              edu.featured ? 'bg-emerald-400' : 'bg-[#FF014F]'
+                            }`}
+                          />
+                          {meta.statusLabel}
+                        </span>
+                      </div>
+
+                      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-muted">
+                        Chapter {String(idx + 1).padStart(2, '0')} / {String(EDUCATION_DATA.length).padStart(2, '0')}
                       </span>
                     </div>
 
-                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-muted">
-                      Chapter {String(activeIndex + 1).padStart(2, '0')} / {String(EDUCATION_DATA.length).padStart(2, '0')}
-                    </span>
-                  </div>
-
-                  {/* Degree Headline */}
-                  <h3 className="mt-7 font-serif text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
-                    {activeEdu.degree}
-                  </h3>
-                  <p className="mt-2 text-base font-semibold text-accent-text">
-                    {activeEdu.institution}
-                  </p>
-
-                  {/* Date + Location Facts */}
-                  <div className="mt-4 flex flex-wrap gap-5 text-xs font-medium text-muted">
-                    <span className="inline-flex items-center gap-1.5">
-                      <FiCalendar size={14} className="text-accent-text" aria-hidden="true" />
-                      {activeEdu.date}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <FiMapPin size={14} className="text-accent-text" aria-hidden="true" />
-                      {activeMeta.location}
-                    </span>
-                  </div>
-
-                  {/* Summary */}
-                  <p className="mt-6 max-w-2xl text-sm leading-relaxed text-soft/90 sm:text-[15.5px]">
-                    {activeEdu.summary}
-                  </p>
-
-                  {/* Numbered Highlights */}
-                  <div className="mt-7 border-t border-ink/10 pt-6">
-                    <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em] text-muted">
-                      Key Highlights
+                    {/* Degree Headline */}
+                    <h3 className="mt-7 font-serif text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
+                      {edu.degree}
+                    </h3>
+                    <p className="mt-2 text-base font-semibold text-accent-text">
+                      {edu.institution}
                     </p>
-                    <ol className="mt-4 space-y-3">
-                      {activeEdu.highlights.map((highlight, idx) => (
-                        <li key={highlight} className="flex items-start gap-3.5 text-sm leading-relaxed text-soft/90">
-                          <span className="mt-0.5 shrink-0 font-mono text-[11px] font-bold text-accent-text">
-                            {String(idx + 1).padStart(2, '0')}
-                          </span>
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
 
-                  {/* Focus Tags */}
-                  <div className="mt-7 flex flex-wrap gap-2">
-                    {activeMeta.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-[#FF014F]/25 bg-[#FF014F]/10 px-3 py-1 font-mono text-[11px] font-medium text-accent-text"
-                      >
-                        {tag}
+                    {/* Date + Location Facts */}
+                    <div className="mt-4 flex flex-wrap gap-5 text-xs font-medium text-muted">
+                      <span className="inline-flex items-center gap-1.5">
+                        <FiCalendar size={14} className="text-accent-text" aria-hidden="true" />
+                        {edu.date}
                       </span>
-                    ))}
-                  </div>
-                </motion.article>
-              </AnimatePresence>
+                      <span className="inline-flex items-center gap-1.5">
+                        <FiMapPin size={14} className="text-accent-text" aria-hidden="true" />
+                        {meta.location}
+                      </span>
+                    </div>
+
+                    {/* Summary */}
+                    <p className="mt-6 max-w-2xl text-sm leading-relaxed text-soft/90 sm:text-[15.5px]">
+                      {edu.summary}
+                    </p>
+
+                    {/* Numbered Highlights */}
+                    <div className="mt-7 border-t border-ink/10 pt-6">
+                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em] text-muted">
+                        Key Highlights
+                      </p>
+                      <ol className="mt-4 space-y-3">
+                        {edu.highlights.map((highlight, hIdx) => (
+                          <li key={highlight} className="flex items-start gap-3.5 text-sm leading-relaxed text-soft/90">
+                            <span className="mt-0.5 shrink-0 font-mono text-[11px] font-bold text-accent-text">
+                              {String(hIdx + 1).padStart(2, '0')}
+                            </span>
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+
+                    {/* Focus Tags */}
+                    <div className="mt-7 flex flex-wrap gap-2">
+                      {meta.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-[#FF014F]/25 bg-[#FF014F]/10 px-3 py-1 font-mono text-[11px] font-medium text-accent-text"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
 
               {/* Bottom Controls Row (Accessible Prev/Next + Dots) */}
               <div className="relative z-10 mt-9 flex items-center justify-between border-t border-ink/10 pt-5">

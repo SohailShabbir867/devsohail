@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { FiArrowUpRight, FiExternalLink, FiGithub, FiLock } from 'react-icons/fi';
 import { ProjectMockup } from './ProjectMockups';
 import type { PortfolioProject } from '../data/constants';
@@ -12,19 +11,9 @@ interface ProjectCardProps {
 
 const ProjectCard = ({
   project,
-  index,
-  shouldReduceMotion,
   onSelect,
 }: ProjectCardProps) => (
-  <motion.article
-    initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-    whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '-50px', amount: 0.15 }}
-    transition={{
-      duration: 0.52,
-      delay: (index % 3) * 0.06,
-      ease: [0.22, 1, 0.36, 1],
-    }}
+  <article
     className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-dark-100 transition-all duration-300 hover:-translate-y-1 hover:border-[#FF014F]/45 hover:shadow-[0_18px_40px_-20px_rgba(255,1,79,0.28)]"
   >
     {/* Clickable Cover opening Case-Study Modal */}
@@ -165,7 +154,7 @@ const ProjectCard = ({
         )}
       </div>
     </div>
-  </motion.article>
+  </article>
 );
 
 export default ProjectCard;

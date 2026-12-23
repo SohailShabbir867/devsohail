@@ -285,6 +285,10 @@ function App({ initialRoute = 'home', initialBlogSlug = null }: AppProps) {
                   onNavigate={(route, sectionId, filter) =>
                     navigate(route, sectionId, filter)
                   }
+                  onSelectBlogPost={(slug) => {
+                    setActiveRoute('blog');
+                    handleSelectBlogPost(slug);
+                  }}
                 />
               )}
               {activeRoute === 'work' && (

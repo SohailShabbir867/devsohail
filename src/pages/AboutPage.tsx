@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   FiArrowRight,
   FiChevronDown,
@@ -106,7 +105,6 @@ interface AboutPageProps {
 }
 
 const AboutPage = ({ onNavigate }: AboutPageProps) => {
-  const shouldReduceMotion = useReducedMotion();
   const [expandedExp, setExpandedExp] = useState<string>(EXPERIENCE_DATA[0].id);
 
   return (
@@ -120,12 +118,7 @@ const AboutPage = ({ onNavigate }: AboutPageProps) => {
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-              className="lg:col-span-7"
-            >
+            <div className="lg:col-span-7">
               <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-accent-text">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FF014F]" aria-hidden="true" />
                 About Me
@@ -187,15 +180,10 @@ const AboutPage = ({ onNavigate }: AboutPageProps) => {
                   <FiArrowRight size={15} aria-hidden="true" />
                 </a>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right Framed Waving 3D Avatar */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.1 }}
-              className="relative flex justify-center lg:col-span-5"
-            >
+            <div className="relative flex justify-center lg:col-span-5">
               <div className="relative flex aspect-square w-full max-w-[340px] items-end justify-center sm:max-w-[390px]">
                 <div
                   aria-hidden="true"
@@ -210,6 +198,7 @@ const AboutPage = ({ onNavigate }: AboutPageProps) => {
                   alt="3D Avatar of Sohail Shabbir waving hello"
                   width={383}
                   height={860}
+                  fetchPriority="high"
                   className="relative z-10 h-[106%] w-auto object-contain object-bottom drop-shadow-[0_18px_32px_rgba(0,0,0,0.48)]"
                 />
                 <div className="absolute bottom-5 right-0 z-20 rounded-full border border-ink/15 bg-dark-100/95 px-4 py-2 shadow-xl backdrop-blur">
@@ -219,7 +208,7 @@ const AboutPage = ({ onNavigate }: AboutPageProps) => {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Hairline Stats Bar — Zero boxed cards */}
@@ -316,44 +305,40 @@ const AboutPage = ({ onNavigate }: AboutPageProps) => {
                       />
                     </button>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.25 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="pt-5">
-                            <p className="text-sm leading-relaxed text-soft/90">
-                              {exp.summary}
-                            </p>
-                            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
-                              {exp.responsibilities.map((item) => (
-                                <li key={item} className="flex gap-2.5">
-                                  <span
-                                    aria-hidden="true"
-                                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF014F]"
-                                  />
-                                  {item}
-                                </li>
-                              ))}
-                            </ul>
-                            <div className="mt-5 flex flex-wrap gap-2">
-                              {exp.technologies.map((tech) => (
+                    <div
+                      className={`grid transition-[grid-template-rows] duration-300 ${
+                        isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="pt-5">
+                          <p className="text-sm leading-relaxed text-soft/90">
+                            {exp.summary}
+                          </p>
+                          <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+                            {exp.responsibilities.map((item) => (
+                              <li key={item} className="flex gap-2.5">
                                 <span
-                                  key={tech}
-                                  className="rounded-full border border-ink/10 bg-dark px-3 py-1 font-mono text-[11px] text-soft"
-                                >
-                                  {tech}
-                                </span>
-                              ))}
-                            </div>
+                                  aria-hidden="true"
+                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF014F]"
+                                />
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                          <div className="mt-5 flex flex-wrap gap-2">
+                            {exp.technologies.map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded-full border border-ink/10 bg-dark px-3 py-1 font-mono text-[11px] text-soft"
+                              >
+                                {tech}
+                              </span>
+                            ))}
                           </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 );
               })}
@@ -442,23 +427,14 @@ const AboutPage = ({ onNavigate }: AboutPageProps) => {
           </div>
 
           <div className="relative mt-12">
-            <motion.div
+            <div
               aria-hidden="true"
-              initial={shouldReduceMotion ? false : { scaleX: 0 }}
-              whileInView={shouldReduceMotion ? undefined : { scaleX: 1 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-              style={{ transformOrigin: '0% 50%' }}
               className="pointer-events-none absolute left-0 right-0 top-[7px] hidden h-px bg-gradient-to-r from-[#FF014F]/80 via-ink/20 to-[#FF014F]/80 lg:block"
             />
             <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-              {JOURNEY_MILESTONES.map((step, idx) => (
-                <motion.li
+              {JOURNEY_MILESTONES.map((step) => (
+                <li
                   key={step.step}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                  whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 'some' }}
-                  transition={{ duration: 0.4, delay: idx * 0.06 }}
                   className="relative"
                 >
                   <span
@@ -475,7 +451,7 @@ const AboutPage = ({ onNavigate }: AboutPageProps) => {
                   <p className="mt-2 text-xs leading-relaxed text-muted">
                     {step.description}
                   </p>
-                </motion.li>
+                </li>
               ))}
             </ol>
           </div>

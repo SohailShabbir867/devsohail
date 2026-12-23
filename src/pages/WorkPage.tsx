@@ -46,12 +46,7 @@ const WorkPage = ({
         />
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-              className="lg:col-span-7"
-            >
+            <div className="lg:col-span-7">
               <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#FF5C91]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FF014F]" aria-hidden="true" />
                 Work Archive · {String(PORTFOLIO_PROJECTS.length).padStart(2, '0')} Builds
@@ -64,34 +59,33 @@ const WorkPage = ({
                 ResearchFlow, full-stack MERN builds, and interactive portfolios —
                 click any build to inspect its architecture, stack, and outcomes.
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.1 }}
-              className="flex justify-center lg:col-span-5 lg:justify-end"
-            >
+            <div className="flex justify-center lg:col-span-5 lg:justify-end">
               <div className="relative flex h-64 w-64 items-end justify-center overflow-hidden rounded-full border border-[#FF014F]/45 bg-gradient-to-b from-[#2a0916] to-[#0b0b10] shadow-[0_0_80px_rgba(255,1,79,0.32)] sm:h-72 sm:w-72">
                 <img
                   src="/assets/hero-portrait.webp"
-                  alt="Sohail Shabbir"
+                  alt="Sohail Shabbir — Full Stack and AI Engineer"
                   width={516}
                   height={483}
+                  fetchPriority="high"
                   className="h-[92%] w-auto object-contain object-bottom grayscale contrast-110 transition-all duration-500 hover:grayscale-0"
                 />
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Filterable Archive Grid */}
       <section
-        aria-label="All portfolio projects"
+        aria-labelledby="work-projects-heading"
         className="relative w-full overflow-hidden bg-dark py-16 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <h2 id="work-projects-heading" className="sr-only">
+            Portfolio Projects &amp; Case Studies
+          </h2>
           <div className="flex flex-col items-start justify-between gap-4 border-b border-ink/10 pb-8 sm:flex-row sm:items-center">
             <div
               role="tablist"
@@ -135,7 +129,7 @@ const WorkPage = ({
             </p>
           </div>
 
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={activeFilter}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}

@@ -1,7 +1,5 @@
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import emailjs from '@emailjs/browser';
-import { motion, useReducedMotion } from 'framer-motion';
 import {
   FiAlertCircle,
   FiArrowUpRight,
@@ -45,7 +43,6 @@ const validateField = (field: ContactField, value: string) => {
 };
 
 const ContactPage = () => {
-  const shouldReduceMotion = useReducedMotion();
   const [projectType, setProjectType] = useState<string>(PROJECT_INQUIRY_TYPES[0]);
   const [values, setValues] = useState<ContactValues>(EMPTY_FORM);
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -108,6 +105,8 @@ const ContactPage = () => {
     const message = `[Project Type: ${projectType}]\n\n${values.message.trim()}`;
 
     setStatus({ type: 'sending', message: 'Sending your message…' });
+
+    const { default: emailjs } = await import('@emailjs/browser');
 
     try {
       await emailjs.send(
@@ -188,12 +187,7 @@ const ContactPage = () => {
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left Open Editorial Column: Title + Availability + Hairline Channels */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-5"
-          >
+          <div className="lg:col-span-5">
             <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-accent-text">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FF014F]" aria-hidden="true" />
               Say Hello
@@ -261,15 +255,10 @@ const ContactPage = () => {
               Download CV
               <FiDownload size={15} aria-hidden="true" />
             </a>
-          </motion.div>
+          </div>
 
           {/* Right Form Surface */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="rounded-3xl border border-ink/10 bg-dark-100 p-6 shadow-2xl shadow-black/35 sm:p-10 lg:col-span-7"
-          >
+          <div className="rounded-3xl border border-ink/10 bg-dark-100 p-6 shadow-2xl shadow-black/35 sm:p-10 lg:col-span-7">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-accent-text">
               Project Inquiry
             </p>
@@ -482,7 +471,7 @@ const ContactPage = () => {
                 </div>
               )}
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
