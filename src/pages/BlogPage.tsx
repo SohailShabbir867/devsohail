@@ -110,6 +110,11 @@ const BlogPage = ({ activeSlug = null, onSelectPost, onNavigate }: BlogPageProps
       });
     }
 
+    const existingPageJsonLd = document.getElementById('page-jsonld');
+    if (existingPageJsonLd?.textContent?.includes(`${articleUrl}#article`)) {
+      return;
+    }
+
     const script = document.createElement('script');
     script.id = 'blog-jsonld';
     script.type = 'application/ld+json';

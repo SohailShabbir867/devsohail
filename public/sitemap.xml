@@ -5,26 +5,38 @@
 
   <url>
     <loc>https://devsohail.tech/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
 
     <image:image>
-      <image:loc>https://devsohail.tech/assets/hero-portrait.webp</image:loc>
+      <image:loc>https://devsohail.tech/assets/avatar/sohail-intro-poster.webp</image:loc>
       <image:title>Sohail Shabbir — Full Stack Developer, AI Agents and Automation</image:title>
-      <image:caption>Portrait of Sohail Shabbir (Dev Sohail), remote Full Stack Developer from Pakistan</image:caption>
+      <image:caption>3D avatar of Sohail Shabbir (Dev Sohail), remote Full Stack Developer from Pakistan</image:caption>
     </image:image>
 
     <image:image>
       <image:loc>https://devsohail.tech/assets/about-portrait.webp</image:loc>
-      <image:title>About Sohail Shabbir — Full Stack and MERN Developer</image:title>
+      <image:title>Sohail Shabbir at his studio desk</image:title>
       <image:caption>Sohail Shabbir, Full Stack Developer and BS Software Engineering student at IUB</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://devsohail.tech/assets/hero-portrait.webp</image:loc>
+      <image:title>Sohail Shabbir — Full Stack and AI Engineer</image:title>
     </image:image>
 
     <image:image>
       <image:loc>https://devsohail.tech/assets/og-cover.jpg</image:loc>
       <image:title>Sohail Shabbir — Full Stack Developer, AI Agents and Automation Portfolio</image:title>
     </image:image>
+  </url>
+
+  <url>
+    <loc>https://devsohail.tech/work/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
 
     <image:image>
       <image:loc>https://devsohail.tech/assets/projects/dailyblogs.webp</image:loc>
@@ -43,8 +55,32 @@
   </url>
 
   <url>
+    <loc>https://devsohail.tech/about/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+
+    <image:image>
+      <image:loc>https://devsohail.tech/assets/about-portrait.webp</image:loc>
+      <image:title>About Sohail Shabbir — Full Stack and MERN Developer</image:title>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://devsohail.tech/assets/avatar/speaking-b.webp</image:loc>
+      <image:title>3D Avatar of Sohail Shabbir waving hello</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://devsohail.tech/contact/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://devsohail.tech/blog/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

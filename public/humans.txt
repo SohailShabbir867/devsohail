@@ -1,7 +1,7 @@
 /* TEAM */
 Developer: Sohail Shabbir
 Alias:     Dev Sohail, Sohail IUB, devsohail
-Role:      Full Stack MERN Developer & Software Engineer
+Role:      Full Stack Developer, AI Agents & Automation
 Email:     sohailshabbir2005@gmail.com
 Phone:     +92 329 1729925
 GitHub:    https://github.com/SohailShabbir867
@@ -12,10 +12,10 @@ Location:  Rahim Yar Khan, Punjab, Pakistan
 /* SITE */
 Name:          devsohail.tech
 URL:           https://devsohail.tech/
-Description:   Portfolio website of Sohail Shabbir – Full Stack MERN Developer from Pakistan
+Description:   Portfolio and engineering blog of Sohail Shabbir — Full Stack Developer, AI Agents & Automation
 Language:      English
-Technology:    React.js, Vite, TypeScript, Tailwind CSS, Framer Motion
-Last Updated:  2026-11-25
+Technology:    React.js, Vite, TypeScript, Tailwind CSS, Framer Motion, Static SSR Prerendering
+Last Updated:  2026-12-24
 
 /* EDUCATION */
 University: The Islamia University of Bahawalpur (IUB)

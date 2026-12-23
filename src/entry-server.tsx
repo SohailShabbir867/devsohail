@@ -4,7 +4,7 @@ import App from './App';
 import type { PageRoute } from './data/constants';
 
 export { BLOG_POSTS, BLOG_AUTHOR, countPostWords } from './data/blogs';
-export { PAGE_META, SITE_DATA } from './data/constants';
+export { PAGE_META, PORTFOLIO_PROJECTS, SITE_DATA, SOCIAL_LINKS } from './data/constants';
 
 export function render(
   initialRoute: PageRoute = 'home',

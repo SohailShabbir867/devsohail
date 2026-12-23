@@ -315,7 +315,7 @@ const HeroAvatar = () => {
               height={1118}
               loading="eager"
               decoding="sync"
-              fetchPriority="high"
+              {...({ fetchpriority: 'high' } as Record<string, string>)}
               className={`pointer-events-none h-full w-full select-none object-contain object-bottom drop-shadow-[0_22px_36px_rgba(0,0,0,0.52)] transition-opacity duration-150 ${
                 videoStarted ? 'opacity-0' : 'opacity-100 avatar-breathe'
               }`}

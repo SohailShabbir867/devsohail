@@ -198,7 +198,7 @@ const AboutPage = ({ onNavigate }: AboutPageProps) => {
                   alt="3D Avatar of Sohail Shabbir waving hello"
                   width={383}
                   height={860}
-                  fetchPriority="high"
+                  {...({ fetchpriority: 'high' } as Record<string, string>)}
                   className="relative z-10 h-[106%] w-auto object-contain object-bottom drop-shadow-[0_18px_32px_rgba(0,0,0,0.48)]"
                 />
                 <div className="absolute bottom-5 right-0 z-20 rounded-full border border-ink/15 bg-dark-100/95 px-4 py-2 shadow-xl backdrop-blur">

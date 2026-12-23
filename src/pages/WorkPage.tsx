@@ -68,7 +68,7 @@ const WorkPage = ({
                   alt="Sohail Shabbir — Full Stack and AI Engineer"
                   width={516}
                   height={483}
-                  fetchPriority="high"
+                  {...({ fetchpriority: 'high' } as Record<string, string>)}
                   className="h-[92%] w-auto object-contain object-bottom grayscale contrast-110 transition-all duration-500 hover:grayscale-0"
                 />
               </div>
